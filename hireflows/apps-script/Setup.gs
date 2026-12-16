@@ -12,13 +12,13 @@ const HEADERS = [
   'Name',                //  B
   'Email',               //  C
   'Phone',               //  D
-  'Q1: About',           //  E
-  'Q2: Deadline',        //  F
-  'Q3: Partner mistake', //  G
-  'Q4: Legal news',      //  H
-  'Q5: Qualities',       //  I
-  'Q6: Own mistake',     //  J
-  'Q7: Client email',    //  K
+  'Q1 (SQ): Working with others', //  E
+  'Q2 (EQ): Deadline',            //  F
+  'Q3 (SQ): Partner mistake',     //  G
+  'Q4 (IQ): Legal news',          //  H
+  'Q5 (EQ): Qualities',           //  I
+  'Q6 (EQ): Own mistake',         //  J
+  'Q7 (IQ): Client email',        //  K
   'Resume URL',          //  L
   'AI Score',            //  M
   'AI Rationale',        //  N
