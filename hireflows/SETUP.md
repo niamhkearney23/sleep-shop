@@ -54,6 +54,21 @@ Google will ask you to authorise permissions the first time — click through, u
 
 The Applications sheet is now populated with all columns and validation.
 
+## 4b. Lock down the resume folder
+
+Resumes are saved to a folder called **Hireflows Resumes** in the firm's My Drive. The script creates it on the first submission, but it's safer to create it yourself first:
+
+1. In the firm's Drive, create a folder named exactly `Hireflows Resumes` (in My Drive, not a Shared Drive — see the note below).
+2. Right-click it > **Share**. Under **General access**, set it to **Restricted**. Make sure no "Anyone with the link" access exists.
+3. Add only the people who need to see CVs (for example, the HR lead and the partner who reviews shortlists). Give them **Viewer** access unless they need to edit.
+4. Keep "Editor" access to the Apps Script owner account, since that's the account that writes the files.
+
+Because the sheet's Resume URL only opens for people with Drive access, a restricted folder means someone who copies the sheet can't open the CVs.
+
+**Note:** the script looks for the folder with `DriveApp`, which only searches My Drive. If you move the folder into a Shared Drive, the script won't find it and will create a second folder in My Drive. Keep it in My Drive, or change the script to use the Shared Drive by ID first.
+
+**Audit:** in the Google Workspace admin console, turn on Drive audit logs (Reporting > Audit and investigation > Drive log events) so you can see who opened or shared a CV.
+
 ## 5. Install the triggers
 
 Same dropdown, now pick `installTriggers` and click **Run**.
