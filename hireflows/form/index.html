@@ -3,465 +3,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#F4EFE4">
-<title>Paralegal Application — Thomas Philip</title>
+<meta name="theme-color" content="#FBF8EE">
+<title>Paralegal application | Thomas Philip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair:opsz,wght@5..1200,300..500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink:      #1A1A1A;
-    --paper:    #F4EFE4;
-    --paper-2:  #EBE5D6;
-    --accent:   #C15D3C;
-    --accent-2: #A34E32;
-    --muted:    #6E665A;
-    --line:     #D9D1BE;
-    --card:     #FFFFFF;
-    --ok-bg:    #E4EFDF;
-    --ok-fg:    #2F5D2B;
-    --err-bg:   #F8DDD5;
-    --err-fg:   #8B3421;
-    --safe-top: env(safe-area-inset-top, 0px);
+    --ink: #1C1A17;
+    --cream: #FBF8EE;
+    --sand: #F1EADD;
+    --brown: #4A392B;
+    --muted: #665B4D;
+    --rule: #D8CDB9;
+    --field: #8A7C68;
+    --err: #9C2A1C;
+    --serif: 'Playfair', 'Playfair Display', Georgia, serif;
+    --sans: 'IBM Plex Sans', 'Helvetica Neue', sans-serif;
+    --line: 34px;
     --safe-bot: env(safe-area-inset-bottom, 0px);
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--cream); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--brown); outline-offset: 4px; }
 
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  /* Letterhead */
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 16px; }
+  .mark { text-align: center; line-height: 1; }
+  .mark b { display: block; font: 400 21px/1 var(--serif); letter-spacing: .05em; text-transform: uppercase; padding: 0 12px 6px; border-bottom: 1.5px solid var(--ink); }
+  .mark span { display: block; font: 400 13px/1 var(--serif); letter-spacing: .09em; padding-top: 6px; }
+  .where { font-size: 14.5px; color: var(--muted); white-space: nowrap; }
+  .progress { height: 3px; background: var(--rule); }
+  .progress i { display: block; height: 100%; width: 0; background: var(--brown); transition: width .35s ease; }
 
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Inter', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
-    font-size: 16px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
-  }
+  form { flex: 1; display: flex; flex-direction: column; }
+  .step { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 32px 20px 36px; }
+  .step h1, .step h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; text-wrap: balance; outline: none; }
+  .step h1 { font-size: clamp(46px, 7.5vw, 96px); line-height: .98; font-weight: 300; }
+  .step h2 { font-size: clamp(31px, 4.1vw, 52px); line-height: 1.08; }
+  .numeral { display: none; }
+  .help { color: var(--muted); margin-top: 14px; max-width: 34em; }
 
-  h1, h2, h3 {
-    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-  }
+  /* Fields */
+  label, .lab { display: block; font-weight: 500; font-size: 15.5px; }
+  .opt { font-weight: 400; color: var(--muted); }
+  .field { margin-bottom: 28px; }
+  input[type=text], input[type=email], input[type=tel] { width: 100%; height: 50px; border: 0; border-bottom: 1.5px solid var(--field); border-radius: 0; background: transparent; color: var(--ink); font: 400 19px var(--sans); -webkit-appearance: none; appearance: none; }
+  input[type=text]:focus, input[type=email]:focus, input[type=tel]:focus { outline: none; border-color: var(--brown); box-shadow: 0 1.5px 0 var(--brown); }
+  [aria-invalid=true] { border-color: var(--err) !important; }
+  .msg { color: var(--err); font-size: 15px; font-weight: 500; margin-top: 8px; }
+  .msg:empty { display: none; }
 
-  /* ========= MOBILE-FIRST BASE ========= */
+  /* Ruled writing paper */
+  .paper { margin-top: 26px; background: #fff; border: 1px solid var(--rule); border-top: 5px solid var(--brown); }
+  .paper:focus-within { border-color: var(--brown); }
+  .paper:has([aria-invalid=true]) { border-color: var(--err); }
+  textarea { display: block; width: 100%; min-height: calc(var(--line) * 8); padding: 0 20px; border: 0; border-radius: 0; resize: none; color: var(--ink); font: 400 18px/var(--line) var(--sans); background: linear-gradient(transparent calc(var(--line) - 1px), #E9E1D1 calc(var(--line) - 1px)) 0 0 / 100% var(--line) local; -webkit-appearance: none; appearance: none; }
+  textarea:focus { outline: none; }
+  .foot { display: flex; justify-content: space-between; gap: 16px; font-size: 14.5px; color: var(--muted); margin-top: 10px; }
 
-  .wrap {
-    width: 100%;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: calc(28px + var(--safe-top)) 18px calc(100px + var(--safe-bot));
-  }
+  /* Opening page */
+  .intro { display: grid; gap: 38px; }
+  .intro .lede { font-size: 18px; margin-top: 24px; max-width: 30em; color: var(--muted); }
+  .facts { list-style: none; margin-top: 26px; border-top: 1px solid var(--rule); max-width: 30em; }
+  .facts li { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
 
-  .brand {
-    font-family: 'Fraunces', serif;
-    font-size: 18px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 24px;
-  }
-  .brand::before {
-    content: '';
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
+  /* CV */
+  .file { position: relative; margin: 26px 0 30px; }
+  .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .file .slot { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #fff; border: 1px solid var(--field); border-top: 5px solid var(--brown); padding: 26px 20px; }
+  .file input:focus-visible + .slot { outline: 2px solid var(--brown); outline-offset: 4px; }
+  .file [aria-invalid=true] + .slot { border-color: var(--err); }
+  .file .fname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file .pick { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  .check { display: flex; gap: 14px; align-items: flex-start; }
+  .check input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--brown); flex-shrink: 0; }
+  .check label { font-weight: 400; font-size: 16px; cursor: pointer; }
+  .fine { font-size: 15px; color: var(--muted); margin-top: 28px; max-width: 38em; }
 
-  h1 {
-    font-size: 36px;
-    line-height: 1.05;
-    font-weight: 300;
-    margin-bottom: 12px;
-  }
-  h1 em { font-style: italic; color: var(--accent); }
+  /* Controls */
+  .bar { position: sticky; bottom: 0; background: var(--cream); border-top: 1px solid var(--rule); padding: 12px 20px calc(12px + var(--safe-bot)); }
+  .bar div { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  button { font: 500 17px/1 var(--sans); min-height: 52px; cursor: pointer; border-radius: 0; -webkit-appearance: none; appearance: none; }
+  .next { background: var(--brown); color: var(--cream); border: 0; padding: 0 30px; margin-left: auto; transition: background .15s; }
+  .back { background: none; border: 0; color: var(--ink); padding: 0 12px 0 0; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--field); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .status { max-width: 1180px; margin: 0 auto 12px; color: var(--err); font-weight: 500; font-size: 15.5px; }
+  .status:empty { display: none; }
 
-  .lede {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.5;
-    margin-bottom: 28px;
-    max-width: 620px;
-  }
+  @media (hover: hover) { .next:hover:not(:disabled) { background: var(--ink); } }
 
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 22px 20px;
-    margin-bottom: 14px;
+  @media (min-width: 860px) {
+    .head { padding: 30px 48px 24px; }
+    .mark b { font-size: 27px; } .mark span { font-size: 15px; }
+    .step { padding: 72px 48px 60px; }
+    .intro { grid-template-columns: 1.15fr 1fr; gap: 100px; }
+    .intro .fields { padding-top: 14px; }
+    .q { display: grid; grid-template-columns: 210px minmax(0, 1fr); }
+    .numeral { display: block; font: 300 230px/.72 var(--serif); color: var(--brown); letter-spacing: -.05em; font-variant-numeric: lining-nums; margin-top: 6px; }
+    .q .body { max-width: 780px; }
+    .bar { padding: 16px 48px; }
+    textarea { padding: 0 28px; }
   }
-
-  .row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  label {
-    display: block;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 8px;
-  }
-  label .hint {
-    color: var(--muted);
-    font-weight: 400;
-    font-size: 12px;
-    margin-left: 6px;
-  }
-
-  input[type=text],
-  input[type=email],
-  input[type=tel],
-  textarea {
-    width: 100%;
-    min-height: 48px;
-    padding: 13px 14px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 16px;
-    color: var(--ink);
-    background: #fff;
-    transition: border-color 120ms, box-shadow 120ms;
-    margin-bottom: 20px;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  input:focus, textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(193,93,60,0.18);
-  }
-  textarea {
-    min-height: 140px;
-    resize: vertical;
-    line-height: 1.5;
-  }
-
-  .file-wrap { margin-bottom: 20px; }
-  .file-wrap input[type=file] { display: none; }
-  .file-trigger {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 18px;
-    border: 1.5px dashed var(--line);
-    border-radius: 10px;
-    background: var(--paper);
-    color: var(--muted);
-    font-size: 15px;
-    cursor: pointer;
-    min-height: 56px;
-  }
-  .file-trigger .pick {
-    color: var(--accent);
-    font-weight: 500;
-    flex-shrink: 0;
-  }
-  .file-trigger.has-file {
-    border-style: solid;
-    color: var(--ink);
-    background: #fff;
-  }
-  .file-name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .q-title {
-    font-family: 'Fraunces', serif;
-    font-size: 19px;
-    line-height: 1.3;
-    margin-bottom: 6px;
-    color: var(--ink);
-    font-weight: 400;
-  }
-  .q-help {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 12px;
-    line-height: 1.45;
-  }
-
-  .check {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 14px 16px;
-    background: var(--paper-2);
-    border-radius: 12px;
-    margin-bottom: 20px;
-  }
-  .check input {
-    margin-top: 2px;
-    width: 20px;
-    height: 20px;
-    accent-color: var(--accent);
-    flex-shrink: 0;
-  }
-  .check label {
-    margin: 0;
-    font-weight: 400;
-    color: var(--ink);
-    font-size: 14.5px;
-    line-height: 1.45;
-    cursor: pointer;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 54px;
-    padding: 15px 24px;
-    border-radius: 999px;
-    border: none;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 150ms, transform 100ms;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  .btn:active { transform: scale(0.98); background: #000; }
-  .btn:disabled { opacity: 0.55; cursor: wait; }
-
-  .status {
-    margin-top: 16px;
-    padding: 14px 18px;
-    border-radius: 10px;
-    font-size: 14.5px;
-    line-height: 1.5;
-    display: none;
-  }
-  .status.ok { background: var(--ok-bg); color: var(--ok-fg); display: block; }
-  .status.err { background: var(--err-bg); color: var(--err-fg); display: block; }
-
-  .faq { margin-top: 36px; }
-  .faq h3 {
-    font-size: 16px;
-    margin-bottom: 8px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .faq details {
-    border-top: 1px solid var(--line);
-    padding: 18px 0;
-  }
-  .faq details:last-child { border-bottom: 1px solid var(--line); }
-  .faq summary {
-    cursor: pointer;
-    list-style: none;
-    font-family: 'Fraunces', serif;
-    font-size: 17px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    min-height: 32px;
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after {
-    content: '';
-    width: 10px; height: 10px;
-    border-right: 1.5px solid var(--muted);
-    border-bottom: 1.5px solid var(--muted);
-    transform: rotate(45deg);
-    transition: 200ms;
-    flex-shrink: 0;
-  }
-  .faq details[open] summary::after {
-    transform: rotate(-135deg);
-    border-color: var(--accent);
-  }
-  .faq details p {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  @media (hover: hover) {
-    .btn:hover { background: #000; transform: translateY(-1px); }
-    .file-trigger:hover { border-color: var(--accent); color: var(--ink); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-  }
-
-  @media (min-width: 640px) {
-    .wrap { padding: 60px 32px 120px; }
-    .brand { font-size: 20px; margin-bottom: 32px; }
-    h1 { font-size: clamp(40px, 5vw, 52px); margin-bottom: 16px; }
-    .lede { font-size: 18px; margin-bottom: 40px; }
-    .card { padding: 36px 32px; border-radius: 16px; margin-bottom: 18px; }
-    .row { grid-template-columns: 1fr 1fr; gap: 20px; }
-    .q-title { font-size: 22px; margin-bottom: 8px; }
-    .q-help { font-size: 15px; margin-bottom: 14px; }
-    .btn { width: auto; padding: 15px 32px; }
-    .faq h3 { font-size: 20px; font-family: 'Fraunces', serif; font-weight: 400; letter-spacing: -0.01em; text-transform: none; color: var(--ink); margin-bottom: 10px; }
-    .faq summary { font-size: 20px; }
-  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand">Thomas Philip</div>
-  <h1>Paralegal <em>Application</em></h1>
-  <p class="lede">Around 20 minutes. Your answers are read carefully by a person after an initial AI score. You'll hear back within 24 hours.</p>
 
-  <form id="applyForm" novalidate>
-    <div class="card">
-      <div class="row">
-        <div>
-          <label for="f-name">Full name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required>
-        </div>
-        <div>
-          <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
-        </div>
-      </div>
-      <label for="f-phone">Phone <span class="hint">optional</span></label>
-      <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+<header class="head">
+  <div class="mark"><b>Thomas Philip</b><span>Advocates &amp; Solicitors</span></div>
+  <p class="where" id="where" aria-live="polite"></p>
+</header>
+<div class="progress" aria-hidden="true"><i id="fill"></i></div>
+
+<form id="applyForm" novalidate>
+
+  <section class="step intro" data-where="">
+    <div>
+      <h1 tabindex="-1">Apply to be a paralegal</h1>
+      <p class="lede">Seven written questions, then your CV. Answer in your own words. We want to see how you think.</p>
+      <ul class="facts">
+        <li>Takes around 20 minutes, with no timer</li>
+        <li>Your answers save on this device as you type</li>
+        <li>We email you about a day after you submit</li>
+      </ul>
     </div>
-
-    <div class="card">
-      <div class="q-title">1. Tell us about a time you worked well with someone whose style was very different from yours.</div>
-      <div class="q-help">What did you do to build the working relationship, and what did you learn from it?</div>
-      <textarea name="q1" required></textarea>
-
-      <div class="q-title">2. Describe a time you handled a difficult deadline.</div>
-      <div class="q-help">What was the situation, what did you do, and what was the outcome?</div>
-      <textarea name="q2" required></textarea>
-
-      <div class="q-title">3. You spot a mistake in a partner's draft. What do you do?</div>
-      <div class="q-help">Show us how you approach a delicate professional situation.</div>
-      <textarea name="q3" required></textarea>
-
-      <div class="q-title">4. Summarise a legal news story you have read recently.</div>
-      <div class="q-help">A short paragraph in your own words. Malaysian or international, either works.</div>
-      <textarea name="q4" required></textarea>
-
-      <div class="q-title">5. Which of your qualities will make you a strong paralegal?</div>
-      <textarea name="q5" required></textarea>
-
-      <div class="q-title">6. Describe a mistake you have made and what you learnt.</div>
-      <textarea name="q6" required></textarea>
-
-      <div class="q-title">7. Write a short client email declining a meeting request.</div>
-      <div class="q-help">Write the actual email you would send. No template needed.</div>
-      <textarea name="q7" required></textarea>
+    <div class="fields">
+      <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="m-name" data-need="Enter your full name."><p class="msg" id="m-name"></p></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="m-email" data-need="Enter an email address we can reply to, like name@example.com."><p class="msg" id="m-email"></p></div>
+      <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
     </div>
+  </section>
 
-    <div class="card">
-      <label>Upload your CV <span class="hint">PDF, max 10MB</span></label>
-      <div class="file-wrap">
-        <input id="f-resume" name="resume" type="file" accept="application/pdf" required>
-        <label for="f-resume" class="file-trigger" id="fileTrigger">
-          <span class="file-name" id="fileName">No file selected</span>
-          <span class="pick">Choose file</span>
-        </label>
+  <!-- The seven question pages are built from QUESTIONS in the script below -->
+  <div id="questions" hidden></div>
+
+  <section class="step" id="last" data-where="Your CV" hidden>
+    <div class="body" style="max-width:780px">
+      <h2 tabindex="-1">Last thing: your CV</h2>
+      <p class="help">One PDF, up to 10MB.</p>
+      <div class="file">
+        <input id="f-resume" name="resume" type="file" accept="application/pdf" required aria-label="Upload your CV as a PDF" aria-describedby="m-resume">
+        <div class="slot" aria-hidden="true"><span class="fname" id="fileName">No file chosen yet</span><span class="pick" id="pick">Choose PDF</span></div>
+        <p class="msg" id="m-resume"></p>
       </div>
-
       <div class="check">
         <input type="checkbox" id="crm" name="crm_optin" value="yes">
-        <label for="crm">Keep me on the Thomas Philip CRM to hear about future opportunities, publications, and events.</label>
+        <label for="crm">Keep my details so Thomas Philip can tell me about future roles, publications and events. <span class="opt">(optional)</span></label>
       </div>
-
-      <button class="btn" type="submit" id="submitBtn">Submit application →</button>
-      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <p class="fine">An AI gives your written answers a first score. The firm can review and change any decision before you are emailed. Your application is stored in the firm's own Google account, and only your seven answers go to the AI.</p>
     </div>
-  </form>
+  </section>
 
-  <div class="faq">
-    <h3>Common questions</h3>
-    <details><summary>How long does it take?</summary><p>Around 20 minutes.</p></details>
-    <details><summary>When will I hear back?</summary><p>Within 24 hours of submitting.</p></details>
-    <details><summary>Who reads my answers?</summary><p>The firm. An AI produces a first-pass score; a person at Thomas Philip makes the final call.</p></details>
-    <details><summary>Is this a real job?</summary><p>Yes. Successful applicants are invited to a 15-minute screening call.</p></details>
-    <details><summary>Where does my data go?</summary><p>Inside Thomas Philip's own Google Workspace. Only the answers to these questions are read by the AI.</p></details>
+  <div class="bar" id="bar">
+    <p class="status" id="status" role="alert"></p>
+    <div>
+      <button type="button" class="back" id="back" hidden>Back</button>
+      <button type="submit" class="next" id="next">Start question 1</button>
+    </div>
   </div>
-</div>
+</form>
+
+<section class="step" id="done" hidden>
+  <h1 tabindex="-1">Thank you. We have your application.</h1>
+  <p class="help" style="font-size:18px;margin-top:26px">Look out for an email from us in about a day. If you are shortlisted, it will have a link to book a 15-minute call.</p>
+</section>
 
 <script>
   const ENDPOINT = 'PASTE_WEB_APP_URL_HERE';
 
-  const form = document.getElementById('applyForm');
-  const status = document.getElementById('status');
-  const btn = document.getElementById('submitBtn');
-  const fileInput = document.getElementById('f-resume');
-  const fileName = document.getElementById('fileName');
-  const fileTrigger = document.getElementById('fileTrigger');
+  // Order matters: these are sent as q1 to q7 and scored that way in Code.gs.
+  const QUESTIONS = [
+    ['Tell us about a time you worked well with someone whose style was very different from yours.', 'What did you do to build the working relationship, and what did you learn from it?'],
+    ['Describe a time you handled a difficult deadline.', 'What was the situation, what did you do, and what was the outcome?'],
+    ["You spot a mistake in a partner's draft. What do you do?", 'Show us how you approach a delicate professional situation.'],
+    ['Summarise a legal news story you have read recently.', 'A short paragraph in your own words. Malaysian or international, either works.'],
+    ['Which of your qualities will make you a strong paralegal?', 'Pick one or two, and tell us where they have shown.'],
+    ['Describe a mistake you have made and what you learnt.', 'It does not have to be from work.'],
+    ['Write a short client email declining a meeting request.', 'Write the actual email you would send. No template needed.'],
+  ];
+  const DRAFT_KEY = 'tp-paralegal-draft';
+  const $ = id => document.getElementById(id);
+  const form = $('applyForm'), next = $('next'), back = $('back'), status = $('status'), fileInput = $('f-resume');
 
-  fileInput.addEventListener('change', () => {
+  $('questions').outerHTML = QUESTIONS.map(([title, help], i) => {
+    const n = i + 1;
+    return `<section class="step q" data-where="Question ${n} of ${QUESTIONS.length}" hidden>
+      <div class="numeral" aria-hidden="true">${n}</div>
+      <div class="body">
+        <h2 tabindex="-1" id="t${n}">${title}</h2>
+        <p class="help" id="h${n}">${help}</p>
+        <div class="paper"><textarea name="q${n}" required aria-labelledby="t${n}" aria-describedby="h${n} m-q${n}" data-need="Write an answer before you move on."></textarea></div>
+        <p class="msg" id="m-q${n}"></p>
+        <div class="foot"><span class="count">0 words</span><span class="saved"></span></div>
+      </div>
+    </section>`;
+  }).join('');
+
+  const steps = [...form.querySelectorAll('.step')];
+  const areas = [...form.querySelectorAll('textarea')];
+  let at = 0;
+
+  function show(i, focus = true) {
+    at = i;
+    steps.forEach((s, k) => { s.hidden = k !== i; });
+    $('where').textContent = steps[i].dataset.where;
+    $('fill').style.width = (i / (steps.length - 1) * 100) + '%';
+    back.hidden = i === 0;
+    status.textContent = '';
+    next.textContent = i === 0 ? 'Start question 1' : i === steps.length - 1 ? 'Submit application' : i === steps.length - 2 ? 'Next: your CV' : 'Next question';
+    const ta = steps[i].querySelector('textarea');
+    if (ta) grow(ta);
+    window.scrollTo(0, 0);
+    if (focus) steps[i].querySelector('h1, h2').focus({preventScroll: true});
+  }
+
+  function grow(ta) {
+    ta.style.height = 'auto';
+    ta.style.height = Math.ceil(ta.scrollHeight / 34) * 34 + 'px';
+    const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    ta.closest('.body').querySelector('.count').textContent = words + (words === 1 ? ' word' : ' words');
+  }
+
+  function setError(el, text) {
+    $('m-' + el.name).textContent = text;
+    if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+
+  function fileProblem() {
     const f = fileInput.files[0];
-    if (f) {
-      fileName.textContent = f.name;
-      fileTrigger.classList.add('has-file');
-    } else {
-      fileName.textContent = 'No file selected';
-      fileTrigger.classList.remove('has-file');
+    if (!f) return 'Choose your CV before you submit.';
+    if (f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)) return 'That file is not a PDF. Save your CV as a PDF and choose it again.';
+    if (f.size > 10 * 1024 * 1024) return 'That file is larger than 10MB. Choose a smaller PDF.';
+    return '';
+  }
+
+  // Checks one page. Returns the first field with a problem, or undefined.
+  function check(step) {
+    let first;
+    step.querySelectorAll('[required]').forEach(el => {
+      const bad = el === fileInput ? fileProblem() : (!el.value.trim() || !el.checkValidity()) ? el.dataset.need : '';
+      setError(el, bad);
+      if (bad && !first) first = el;
+    });
+    return first;
+  }
+
+  // Drafts stay in this browser only, and are cleared once the application is sent.
+  function save() {
+    const d = {};
+    form.querySelectorAll('textarea, input:not([type=file]):not([type=checkbox])').forEach(el => { d[el.name] = el.value; });
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); return true; } catch (e) { return false; }
+  }
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+    Object.keys(d).forEach(k => { const el = form.elements[k]; if (el && typeof d[k] === 'string') el.value = d[k]; });
+  } catch (e) { /* no draft to restore */ }
+
+  form.addEventListener('input', e => {
+    const el = e.target;
+    if (el === fileInput || el.type === 'checkbox') return;
+    if (el.hasAttribute('aria-invalid')) setError(el, '');
+    const ok = save();
+    if (el.tagName === 'TEXTAREA') {
+      grow(el);
+      el.closest('.body').querySelector('.saved').textContent = ok ? 'Saved on this device' : '';
     }
   });
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    status.className = 'status';
-    status.textContent = '';
-    btn.disabled = true;
-    btn.textContent = 'Submitting…';
+  fileInput.addEventListener('change', () => {
+    const f = fileInput.files[0];
+    $('fileName').textContent = f ? f.name : 'No file chosen yet';
+    $('pick').textContent = f ? 'Change' : 'Choose PDF';
+    setError(fileInput, f ? fileProblem() : '');
+  });
 
-    const fd = new FormData(form);
-    const file = fd.get('resume');
-    let resumeBase64 = '', resumeFilename = '';
-    if (file && file.size) {
-      if (file.size > 10 * 1024 * 1024) {
-        status.classList.add('err');
-        status.textContent = 'Your CV is larger than 10MB. Please upload a smaller PDF.';
-        btn.disabled = false;
-        btn.textContent = 'Submit application →';
-        return;
-      }
-      resumeFilename = file.name;
-      resumeBase64 = await new Promise((res, rej) => {
-        const reader = new FileReader();
-        reader.onload = () => res(String(reader.result).split(',')[1]);
-        reader.onerror = rej;
-        reader.readAsDataURL(file);
-      });
+  back.addEventListener('click', () => show(at - 1));
+  window.addEventListener('resize', () => { const ta = steps[at].querySelector('textarea'); if (ta) grow(ta); });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (next.disabled) return;
+    const bad = check(steps[at]);
+    if (bad) { bad.focus(); return; }
+    if (at < steps.length - 1) { show(at + 1); return; }
+
+    // A draft edited in another tab could leave an earlier page incomplete.
+    for (let i = 0; i < steps.length; i++) {
+      const el = check(steps[i]);
+      if (el) { show(i, false); el.focus(); return; }
     }
 
-    const payload = {
-      name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'),
-      q1: fd.get('q1'), q2: fd.get('q2'), q3: fd.get('q3'),
-      q4: fd.get('q4'), q5: fd.get('q5'), q6: fd.get('q6'), q7: fd.get('q7'),
-      crm_optin: fd.get('crm_optin') === 'yes',
-      resumeBase64, resumeFilename,
-    };
-
+    status.textContent = '';
+    next.disabled = back.disabled = true;
+    next.textContent = 'Sending…';
     try {
+      const fd = new FormData(form);
+      const file = fileInput.files[0];
+      const resumeBase64 = await new Promise((res, rej) => {
+        const reader = new FileReader();
+        reader.onload = () => res(String(reader.result).split(',')[1]);
+        reader.onerror = () => rej(reader.error);
+        reader.readAsDataURL(file);
+      });
+      const payload = {
+        name: fd.get('name').trim(), email: fd.get('email').trim(), phone: fd.get('phone'),
+        crm_optin: fd.get('crm_optin') === 'yes',
+        resumeBase64, resumeFilename: file.name,
+      };
+      areas.forEach(ta => { payload[ta.name] = ta.value; });
+
       const resp = await fetch(ENDPOINT, {
         method: 'POST',
         headers: {'Content-Type': 'text/plain'},
@@ -469,19 +322,23 @@
       });
       const data = await resp.json();
       if (!data.ok) throw new Error(data.error || 'Submission failed');
-      status.classList.add('ok');
-      status.textContent = 'Application received. We\'ll be in touch within 24 hours.';
-      form.reset();
-      fileName.textContent = 'No file selected';
-      fileTrigger.classList.remove('has-file');
-      window.scrollTo({top: status.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth'});
+
+      try { localStorage.removeItem(DRAFT_KEY); } catch (err) { /* nothing stored */ }
+      form.hidden = true;
+      $('where').textContent = 'Sent';
+      $('done').hidden = false;
+      window.scrollTo(0, 0);
+      $('done').querySelector('h1').focus({preventScroll: true});
     } catch (err) {
-      status.classList.add('err');
-      status.textContent = 'Something went wrong: ' + err.message + '. Please try again or email careers@thomasphilip.com.my';
-      btn.disabled = false;
-      btn.textContent = 'Submit application →';
+      console.error(err);
+      status.textContent = 'Your application did not send. Your answers are still here, so please try again. If it keeps failing, email careers@thomasphilip.com.my.';
+      next.textContent = 'Submit application';
+    } finally {
+      next.disabled = back.disabled = false;
     }
   });
+
+  show(0, false);
 </script>
 </body>
 </html>
