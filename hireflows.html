@@ -4,16 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Hireflows scores every paralegal applicant's written answers and explains why, inside your firm's own Google account. You have 24 hours to change any decision.">
-<meta name="theme-color" content="#0C1A33">
-<title>Hireflows: every paralegal applicant, read and marked</title>
+<meta name="theme-color" content="#FFFFFF">
+<title>Hireflows: hire the person, not the CV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Instrument+Sans:wght@400..600&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Instrument+Sans:wght@400..700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #0C1A33;
     --navy-deep: #070F20;
-    --white: #FFFFFF;
     --slate: #4B5870;
     --rule: #CDD5E1;
     --mist: #B9C5DA;
@@ -22,218 +21,261 @@
     --sans: 'Instrument Sans', 'Helvetica Neue', sans-serif;
     --hand: 'Reenie Beanie', 'Bradley Hand', cursive;
     --gutter: clamp(20px, 5vw, 72px);
+    --gap: clamp(84px, 11vw, 170px);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { background: var(--white); color: var(--navy); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  body { background: #fff; color: var(--navy); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
   ::selection { background: var(--pen); color: #fff; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--pen); outline-offset: 4px; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.022em; text-wrap: balance; }
-  h2 { font-size: clamp(36px, 5vw, 66px); line-height: 1.03; }
-  .in { max-width: 1320px; margin: 0 auto; padding-inline: var(--gutter); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 300; letter-spacing: -0.03em; text-wrap: balance; }
+  h2 { font-size: clamp(44px, 7vw, 104px); line-height: .94; }
+  .in { max-width: 1360px; margin: 0 auto; padding-inline: var(--gutter); }
+  .hand { font-family: var(--hand); color: var(--pen); font-weight: 400; letter-spacing: 0; }
+  .pen { fill: none; stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .btn { display: inline-block; background: var(--navy); color: #fff; font: 600 17px/1 var(--sans); padding: 20px 28px; text-decoration: none; transition: background .15s; }
+  .btn:hover { background: var(--pen); }
 
-  /* Top */
-  .top { background: var(--navy); color: #fff; }
   nav { display: flex; align-items: baseline; gap: 32px; padding-block: 26px; }
   .logo { font: 500 25px/1 var(--serif); letter-spacing: -0.03em; text-decoration: none; margin-right: auto; }
   nav a:not(.logo) { font-size: 15px; text-decoration: none; padding-block: 8px; border-bottom: 1px solid transparent; }
   nav a:not(.logo):hover, nav a.call { border-color: currentColor; }
 
-  .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); padding-top: clamp(36px, 6vw, 84px); }
-  h1 { font-size: clamp(52px, 7.4vw, 112px); line-height: 0.93; letter-spacing: -0.04em; font-weight: 300; }
-  .marked { position: relative; white-space: nowrap; font-style: italic; }
-  .marked svg { position: absolute; left: -3%; bottom: -0.17em; width: 108%; height: 0.24em; overflow: visible; }
-  .pen { fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .lede { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--mist); max-width: 31em; margin: 44px 0 34px; }
-  .btn { display: inline-block; background: #fff; color: var(--navy); font-weight: 600; font-size: 16px; padding: 16px 26px; text-decoration: none; transition: background .15s, color .15s; }
-  .btn:hover { background: var(--pen); color: #fff; }
-  .hero-copy { padding-bottom: clamp(48px, 9vw, 130px); }
+  /* 1. A headline that has been corrected */
+  .hero { padding-bottom: clamp(56px, 7vw, 110px); }
+  h1 { font-size: clamp(92px, 21.5vw, 330px); line-height: .78; letter-spacing: -0.06em; padding-top: clamp(40px, 4vw, 60px); margin-left: -0.04em; }
+  h1 .l2 { display: flex; align-items: flex-end; margin-top: .1em; }
+  h1 del { position: relative; text-decoration: none; }
+  h1 del svg { position: absolute; left: -6%; top: 12%; width: 108%; height: 80%; overflow: visible; }
+  h1 del path { stroke-width: clamp(6px, .85vw, 13px); }
+  h1 ins { text-decoration: none; font: 400 .98em/.6 var(--hand); color: var(--pen); -webkit-text-stroke: .012em var(--pen); letter-spacing: -.02em; transform: rotate(-5deg); transform-origin: left bottom; margin-left: .26em; padding-bottom: .1em; }
+  .under { display: grid; grid-template-columns: 1fr minmax(0, 33em); align-items: end; gap: 28px 60px; margin-top: clamp(44px, 6vw, 90px); }
+  .under p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; order: 2; }
 
-  /* The marked script */
-  .script { position: relative; background: #fff; color: var(--navy); margin-bottom: -130px; padding: 38px 40px 34px 74px; box-shadow: 0 1px 0 var(--rule), 0 26px 50px -22px rgba(7,15,32,.5); transform: rotate(1.1deg); align-self: end; }
-  .script::before { content: ''; position: absolute; inset: 0 auto 0 52px; border-left: 1px solid #EDB9BB; }
-  .script header { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--slate); padding-bottom: 14px; border-bottom: 1px solid var(--rule); margin-bottom: 20px; }
-  .script .q { font: 500 21px/1.25 var(--serif); letter-spacing: -0.01em; margin-bottom: 14px; }
-  .script .a { font: 400 18px/1.75 var(--serif); }
-  .script u { text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-  .hand { font: 400 29px/0.95 var(--hand); color: var(--pen); }
-  .script .note { display: block; margin: 6px 0 12px; transform: rotate(-1.5deg); transform-origin: left; }
-  .marks { display: flex; align-items: flex-end; gap: 26px; border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 18px; }
-  .marks div { font-size: 13.5px; color: var(--slate); }
-  .marks b { display: block; font: 400 30px/1.1 var(--serif); color: var(--navy); }
-  .total { margin-left: auto; position: relative; padding: 4px 16px; text-align: center; }
-  .total b { font: 400 58px/0.8 var(--hand); color: var(--pen); }
-  .total svg { position: absolute; inset: -14px -10px; width: calc(100% + 20px); height: calc(100% + 26px); overflow: visible; }
-  .caption { font-size: 14px; color: var(--slate); text-align: right; padding-top: 158px; }
+  /* 2. The question papers, loose on a desk */
+  .desk { background: var(--navy); color: #fff; padding-block: var(--gap); overflow: hidden; }
+  .desk .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .desk h2 { max-width: 8em; }
+  .hint { font-size: 36px; line-height: .9; color: #fff; transform: rotate(-4deg); white-space: nowrap; }
+  .papers { list-style: none; position: relative; height: 740px; margin-top: 60px; }
+  .papers li { position: absolute; left: var(--x); top: var(--y); width: 27%; min-height: 310px; background: #fff; color: var(--navy); padding: 24px 26px 78px; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--r)); box-shadow: 0 24px 40px -18px rgba(0,0,0,.55); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .papers li.held { cursor: grabbing; box-shadow: 0 44px 60px -18px rgba(0,0,0,.6); }
+  .papers .n { font-size: 14px; color: var(--slate); display: block; padding-bottom: 12px; border-bottom: 1px solid var(--rule); margin-bottom: 16px; }
+  .papers q { quotes: none; display: block; font: 400 clamp(20px, 1.85vw, 26px)/1.18 var(--serif); letter-spacing: -.015em; }
+  .papers .hand { position: absolute; left: 26px; bottom: 18px; font-size: 62px; line-height: .8; transform: rotate(-7deg); }
+  .key { display: grid; grid-template-columns: 5fr 4fr 4fr; gap: 28px 56px; margin-top: 64px; }
+  .key dt { font: 400 28px/1.2 var(--serif); }
+  .key dd { color: var(--mist); max-width: 24em; }
 
-  /* What gets marked */
-  .areas { padding-block: clamp(56px, 7vw, 100px) clamp(80px, 11vw, 160px); }
-  .areas h2 { max-width: 13em; margin-bottom: clamp(40px, 6vw, 84px); }
-  .area { display: grid; grid-template-columns: 2.1fr 3fr 4fr; gap: 16px clamp(24px, 4vw, 64px); align-items: baseline; padding-block: 30px; border-top: 1px solid var(--navy); }
-  .area h3 { font-size: clamp(64px, 8.5vw, 124px); line-height: .8; font-weight: 300; letter-spacing: -0.05em; }
-  .area p { color: var(--slate); }
-  .area p strong { display: block; color: var(--navy); font-weight: 600; }
-  .area q { display: block; font: italic 400 clamp(20px, 1.9vw, 25px)/1.32 var(--serif); quotes: none; }
-  .area q + q { margin-top: 12px; }
+  /* 3. You be the partner */
+  .turn { padding-block: var(--gap); }
+  .turn .in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 52px clamp(40px, 6vw, 100px); align-items: center; }
+  .script { position: relative; padding: 40px 44px 36px 84px; border: 1px solid var(--rule); box-shadow: 0 34px 60px -34px rgba(7,15,32,.5); transform: rotate(-1.4deg); }
+  .script::before { content: ''; position: absolute; inset: 0 auto 0 60px; border-left: 1px solid #EDB9BB; }
+  .script .lab { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--slate); border-bottom: 1px solid var(--rule); padding-bottom: 14px; margin-bottom: 20px; }
+  .script h3 { font-size: 27px; line-height: 1.16; font-weight: 500; letter-spacing: -.015em; margin-bottom: 14px; }
+  .script .a { font: 400 21px/1.7 var(--serif); }
+  .script u { text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .script .note { font-size: 34px; line-height: .92; margin: 12px 0 0; transform: rotate(-1deg); }
+  .marks { display: flex; align-items: center; gap: 28px; border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 20px; font-size: 14px; color: var(--slate); }
+  .marks b { display: block; font: 400 36px/1.1 var(--serif); color: var(--navy); }
+  .total { margin-left: auto; position: relative; font-size: 70px; line-height: .8; padding: 10px 18px 6px; }
+  .total svg { position: absolute; inset: -8px -6px; width: calc(100% + 12px); height: calc(100% + 16px); overflow: visible; }
+  .stamp { position: absolute; left: 50%; top: 45%; font: 700 clamp(46px, 5.6vw, 82px)/1 var(--sans); letter-spacing: .02em; text-transform: uppercase; color: var(--pen); border: 7px solid var(--pen); padding: 12px 22px; transform: translate(-50%, -50%) rotate(-13deg); mix-blend-mode: multiply; visibility: hidden; pointer-events: none; }
+  .stamp.on { visibility: visible; }
+  .turn h2 { font-size: clamp(42px, 5.6vw, 82px); }
+  .turn .say { margin: 26px 0 28px; font-size: 18px; max-width: 32em; color: var(--slate); }
+  .choices { display: flex; flex-wrap: wrap; gap: 12px; }
+  .choices button { font: 700 17px/1 var(--sans); letter-spacing: .02em; color: var(--pen); background: #fff; border: 3px solid var(--pen); min-height: 56px; padding: 0 22px; cursor: pointer; border-radius: 0; transition: background .12s, color .12s; }
+  .choices button:hover, .choices button[aria-pressed=true] { background: var(--pen); color: #fff; }
+  .mail { margin-top: 36px; border-top: 1px solid var(--navy); padding-top: 18px; min-height: 172px; }
+  .mail b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .mail p { font: italic 400 clamp(21px, 1.9vw, 26px)/1.32 var(--serif); }
 
-  /* The day */
-  .day { background: var(--navy); color: #fff; padding-block: clamp(72px, 9vw, 130px); }
-  .day .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 110px); }
-  .day h2 { position: sticky; top: 56px; align-self: start; }
-  .clock { list-style: none; }
-  .clock li { display: grid; grid-template-columns: 116px 1fr; gap: 0 44px; padding-bottom: 46px; position: relative; }
-  .clock li::before { content: ''; position: absolute; left: 136px; top: 12px; bottom: -12px; border-left: 1px solid #53658A; }
-  .clock li:last-child::before { display: none; }
-  .clock li::after { content: ''; position: absolute; left: 132px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
-  .clock li.hold { padding-bottom: 150px; }
-  .clock li.hold::before { border-left: 7px solid var(--pen); left: 133px; }
-  .clock time, .clock .when { font-size: 15px; color: var(--mist); line-height: 1.4; padding-top: 3px; }
-  .clock h3 { font-size: clamp(23px, 2.2vw, 30px); line-height: 1.15; margin-bottom: 8px; }
-  .clock p { color: var(--mist); max-width: 34em; }
-  .clock kbd { font: 600 14px/1 var(--sans); color: #fff; border-bottom: 2px solid var(--pen); padding-bottom: 1px; }
+  /* 4. A clock that runs as you scroll */
+  .day { background: var(--navy); color: #fff; padding-block: var(--gap); }
+  .day .in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 60px clamp(40px, 7vw, 120px); }
+  .day h2 { grid-column: 1 / -1; max-width: 9em; }
+  .dial { position: sticky; top: calc(50vh - min(21vw, 250px)); align-self: start; width: min(38vw, 460px); }
+  .dial svg { display: block; width: 100%; overflow: visible; }
+  .dial .pie { fill: none; stroke: var(--pen); stroke-width: 88; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  .dial .ring { fill: none; stroke: #fff; stroke-width: 1.2; }
+  .dial .tick { stroke: #fff; stroke-width: 1; }
+  .dial text { fill: #fff; font: 400 9px var(--sans); text-anchor: middle; }
+  .dial output { display: block; font: 300 clamp(32px, 3.6vw, 52px)/1 var(--serif); letter-spacing: -.03em; margin-top: 26px; font-variant-numeric: lining-nums tabular-nums; }
+  .clock { list-style: none; padding-top: 6vh; }
+  .clock li { padding-bottom: 24vh; }
+  .clock li:last-child { padding-bottom: 6vh; }
+  .clock .when { color: var(--mist); font-size: 16px; }
+  .clock h3 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1; margin: 6px 0 14px; }
+  .clock p { color: var(--mist); max-width: 32em; font-size: 18px; }
 
-  /* Data */
-  .data { padding-block: clamp(80px, 10vw, 150px); }
-  .data .in { display: grid; grid-template-columns: 7fr 5fr; gap: 48px clamp(40px, 7vw, 110px); align-items: end; }
-  .data h2 { font-size: clamp(42px, 6.4vw, 92px); letter-spacing: -0.035em; font-weight: 300; line-height: .97; }
-  .data dt { font-weight: 600; }
-  .data dd { color: var(--slate); margin-bottom: 22px; }
-  .data dd:last-child { margin: 0; }
+  /* 5. What the AI sees, redacted */
+  .redact { padding-block: var(--gap); }
+  .redact .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 6vw, 100px); align-items: center; }
+  .redact .txt p { margin-top: 26px; color: var(--slate); font-size: 18px; max-width: 28em; }
+  .file { font: 400 clamp(20px, 2.1vw, 30px)/1.3 var(--serif); }
+  .file > div { display: grid; grid-template-columns: 5.2em 1fr; gap: 20px; align-items: center; padding-block: 13px; border-bottom: 1px solid var(--rule); }
+  .file dt { color: var(--slate); font: 400 16px/1.3 var(--sans); }
+  .bar { display: block; height: 1.25em; background: var(--navy-deep); width: var(--w); transform: rotate(var(--t, 0deg)); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  /* Questions */
-  .faq .in { display: grid; grid-template-columns: 5fr 7fr; gap: 28px clamp(40px, 7vw, 110px); border-top: 0; }
-  .faq { padding-bottom: clamp(80px, 10vw, 150px); }
-  .faq h2 { font-size: clamp(30px, 3.2vw, 42px); }
+  .faq { padding-bottom: var(--gap); }
+  .faq .in { display: grid; grid-template-columns: 5fr 7fr; gap: 28px clamp(40px, 6vw, 100px); }
+  .faq h2 { font-size: clamp(34px, 3.8vw, 54px); line-height: 1; }
   .faq details { border-top: 1px solid var(--rule); }
   .faq details:last-child { border-bottom: 1px solid var(--rule); }
-  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; font: 500 21px/1.3 var(--serif); padding-block: 19px; }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; font: 400 24px/1.25 var(--serif); padding-block: 20px; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: '+'; font: 400 24px/1 var(--sans); color: var(--pen); }
+  .faq summary::after { content: '+'; font: 400 26px/1 var(--sans); color: var(--pen); }
   .faq details[open] summary::after { content: '\2212'; }
   .faq details p { color: var(--slate); max-width: 38em; padding-bottom: 24px; }
 
-  /* Close */
-  .close { background: var(--navy-deep); color: #fff; padding-block: clamp(72px, 9vw, 130px) 34px; }
-  .close h2 { max-width: 11em; font-size: clamp(42px, 6.4vw, 92px); font-weight: 300; letter-spacing: -0.035em; line-height: .97; }
-  .close p { color: var(--mist); margin: 28px 0 32px; max-width: 32em; }
-  footer { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: 14px; color: var(--mist); margin-top: clamp(72px, 9vw, 130px); border-top: 1px solid #2A3A58; padding-top: 22px; }
+  /* 6. Sign here */
+  .close { background: var(--navy-deep); color: #fff; padding-block: var(--gap) 34px; }
+  .close p { color: var(--mist); font-size: 18px; margin-top: 28px; max-width: 32em; }
+  .sign { display: flex; align-items: flex-end; gap: 22px; border-bottom: 2px solid #fff; margin-top: clamp(56px, 8vw, 120px); padding-bottom: 4px; text-decoration: none; }
+  .sign .x { font: 300 clamp(40px, 5vw, 72px)/1 var(--serif); }
+  .sign .hand { font-size: clamp(74px, 15vw, 220px); line-height: .62; color: #fff; padding-bottom: .1em; transition: color .15s; }
+  .sign:hover .hand { color: #FF5A5F; }
+  .below { display: flex; justify-content: space-between; gap: 20px; font-size: 15px; color: var(--mist); padding-top: 12px; }
+  footer { font-size: 14px; color: var(--mist); margin-top: clamp(72px, 9vw, 130px); }
 
-  @media (min-width: 1100px) {
-    .script { padding: 46px 44px 40px 82px; margin-bottom: -90px; }
-    .script::before { left: 58px; }
-    .script .q { font-size: 27px; margin-bottom: 18px; }
-    .script .a { font-size: 21px; }
-    .hand { font-size: 35px; }
-    .marks b { font-size: 38px; }
-    .total b { font-size: 70px; }
-    .caption { padding-top: 116px; }
-  }
-
-  /* The pen draws once, on load */
   @media (prefers-reduced-motion: no-preference) {
-    .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .7s .35s ease-out forwards; }
-    .total .draw { animation-delay: 1.05s; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
+    h1 del svg { clip-path: inset(-20% 110% -20% -10%); animation: write .5s .5s ease-in-out forwards; }
+    h1 ins { clip-path: inset(-40% 100% -40% -10%); animation: write .8s 1.05s ease-out forwards; }
+    .stamp.on { animation: stamp .16s ease-in; }
+    @keyframes write { to { clip-path: inset(-40% -20% -40% -10%); } }
+    @keyframes stamp { from { transform: translate(-50%, -50%) rotate(-7deg) scale(1.9); opacity: 0; } }
   }
+  @media (max-width: 360px) { .marks { gap: 12px !important; } .total { font-size: 54px; padding-inline: 12px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   @media (max-width: 900px) {
-    nav { gap: 22px; padding-block: 20px; }
-    nav a.opt { display: none; }
-    .hero, .day .in, .data .in, .faq .in { grid-template-columns: minmax(0, 1fr); }
-    .hero-copy { padding-bottom: 12px; }
-    .script { padding: 28px 22px 26px 46px; margin-bottom: -90px; }
-    .script::before { left: 30px; }
-    .marks { gap: 18px; }
-    .caption { padding-top: 116px; text-align: left; }
-    .area { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 26px 34px; }
-    .day h2 { position: static; }
-    .clock li { grid-template-columns: 1fr; padding-left: 32px; }
-    .clock li::before { left: 4px; } .clock li.hold::before { left: 1px; } .clock li::after { left: 0; }
-    .clock li.hold { padding-bottom: 90px; }
-    .clock time, .clock .when { padding: 0 0 4px; }
+    nav { padding-block: 20px; } nav a.opt { display: none; }
+    h1 { font-size: 31vw; line-height: .84; }
+    h1 .l2 { display: block; }
+    h1 ins { display: block; font-size: 1.12em; line-height: .62; margin: .14em 0 0 .12em; padding: 0 0 .12em; }
+    .under, .turn .in, .day .in, .redact .in, .faq .in, .key { grid-template-columns: minmax(0, 1fr); }
+    .under p { order: 0; }
+    .hint { display: none; }
+    .papers { height: auto; margin-top: 44px; }
+    .papers li { position: relative; left: auto; top: auto; width: 86%; min-height: 0; margin-bottom: -14px; padding: 20px 22px 66px; touch-action: auto; cursor: auto; }
+    .papers li:nth-child(even) { margin-left: 14%; }
+    .papers q { font-size: 23px; }
+    .key { margin-top: 72px; }
+    .turn .in { gap: 0; }
+    .turn .ask { display: contents; } .turn h2, .turn .say { order: -1; }
+    .choices { margin-top: 34px; gap: 8px; } .choices button { flex: 1; padding: 0 8px; font-size: 16px; }
+    .sign .hand { font-size: 18vw; } .sign { gap: 12px; }
+    .script { padding: 28px 22px 26px 48px; } .script::before { left: 32px; }
+    .script h3 { font-size: 23px; } .script .a { font-size: 19px; } .marks { gap: 18px; } .marks b { font-size: 30px; }
+    .dial { position: static; width: min(74vw, 300px); }
+    .clock { padding-top: 0; } .clock li, .clock li:last-child { padding-bottom: 44px; }
+    .file > div { grid-template-columns: 4.4em 1fr; }
   }
 </style>
 </head>
 <body>
 
-<div class="top">
-  <div class="in">
-    <nav aria-label="Main">
-      <a href="#" class="logo">Hireflows</a>
-      <a href="#marking" class="opt">What gets marked</a>
-      <a href="#day" class="opt">The 24 hours</a>
-      <a href="#data" class="opt">Your data</a>
-      <a href="#book" class="call">Book a call</a>
-    </nav>
-    <header class="hero">
-      <div class="hero-copy">
-        <h1>Every paralegal applicant, read and <span class="marked">marked.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path class="pen draw" pathLength="1" vector-effect="non-scaling-stroke" style="stroke-width:5" d="M4 14 C 70 5, 150 5, 294 9 C 210 11, 130 14, 62 21"/></svg></span></h1>
-        <p class="lede">Applicants answer seven written questions. Hireflows scores each person and explains the score, in a Google Sheet your firm owns. You have 24 hours to change any decision before an email goes out.</p>
-        <a class="btn" href="#book">Book a call</a>
-      </div>
-
-      <article class="script" aria-label="Example of a scored answer">
-        <header><span>Paralegal application</span><span>Question 3 of 7</span></header>
-        <p class="q">You spot a mistake in a partner's draft. What do you do?</p>
-        <p class="a">First I would check I am right, against the source document. Then I would <u>tell the partner privately</u>, point to the clause, and suggest the correction.</p>
-        <span class="hand note">good, protects the partner too</span>
-        <p class="a">If the draft was about to go out, <u>I would call instead of emailing.</u></p>
-        <span class="hand note">knows when it's urgent</span>
-        <div class="marks">
-          <div><b>74</b>EQ</div><div><b>81</b>SQ</div><div><b>70</b>IQ</div>
-          <div class="total"><b>75</b><svg viewBox="0 0 120 90" preserveAspectRatio="none" aria-hidden="true"><path class="pen draw" pathLength="1" vector-effect="non-scaling-stroke" d="M70 6 C 24 2, 4 26, 8 48 C 13 78, 52 88, 82 80 C 112 71, 120 44, 108 25 C 97 9, 66 3, 40 11"/></svg></div>
-        </div>
-      </article>
-    </header>
+<div class="in hero">
+  <nav aria-label="Main">
+    <a href="#" class="logo">Hireflows</a>
+    <a href="#questions" class="opt">The questions</a>
+    <a href="#turn" class="opt">Your turn</a>
+    <a href="#day" class="opt">The 24 hours</a>
+    <a href="#data" class="opt">Your data</a>
+    <a href="#book" class="call">Book a call</a>
+  </nav>
+  <h1>Hire the <span class="l2"><del>CV<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="pen" d="M4 62 C 60 44, 130 34, 196 30 C 140 46, 70 60, 22 80 C 80 70, 140 60, 188 58"/></svg></del> <ins>person.</ins></span></h1>
+  <div class="under">
+    <p>Paralegal applicants answer seven written questions. Hireflows scores each person and explains the score, in a Google Sheet your firm owns. You have 24 hours to change any decision.</p>
+    <div><a class="btn" href="#turn">Try marking one</a></div>
   </div>
 </div>
 
 <main>
-  <div class="in"><p class="caption">An example written for this page, not a real applicant.</p></div>
-
-  <section class="areas" id="marking">
+  <section class="desk" id="questions">
     <div class="in">
-      <h2>A CV shows where someone studied. These questions show how they work.</h2>
-      <div class="area">
-        <h3>EQ</h3>
-        <p><strong>Emotional intelligence</strong>Staying steady under pressure, and owning a mistake.</p>
-        <div><q>Describe a time you handled a difficult deadline.</q><q>Describe a mistake you have made and what you learnt.</q></div>
-      </div>
-      <div class="area">
-        <h3>SQ</h3>
-        <p><strong>Social intelligence</strong>Working with partners, clients and people unlike themselves.</p>
-        <div><q>You spot a mistake in a partner's draft. What do you do?</q></div>
-      </div>
-      <div class="area">
-        <h3>IQ</h3>
-        <p><strong>Intellectual intelligence</strong>Accuracy, legal understanding and clear writing.</p>
-        <div><q>Summarise a legal news story you have read recently.</q><q>Write a short client email declining a meeting request.</q></div>
+      <div class="top"><h2>Seven questions no CV can answer.</h2><p class="hand hint" aria-hidden="true">go on, move them around</p></div>
+      <ol class="papers" id="papers">
+        <li style="--x:0%;--y:30px;--r:-4deg"><span class="n">Question 1</span><q>Tell us about a time you worked well with someone whose style was very different from yours.</q><span class="hand">SQ</span></li>
+        <li style="--x:25%;--y:0px;--r:2.5deg"><span class="n">Question 2</span><q>Describe a time you handled a difficult deadline.</q><span class="hand">EQ</span></li>
+        <li style="--x:49%;--y:44px;--r:-1.5deg"><span class="n">Question 3</span><q>You spot a mistake in a partner's draft. What do you do?</q><span class="hand">SQ</span></li>
+        <li style="--x:73.5%;--y:6px;--r:4deg"><span class="n">Question 4</span><q>Summarise a legal news story you have read recently.</q><span class="hand">IQ</span></li>
+        <li style="--x:9%;--y:372px;--r:3deg"><span class="n">Question 5</span><q>Which of your qualities will make you a strong paralegal?</q><span class="hand">EQ</span></li>
+        <li style="--x:37%;--y:346px;--r:-3deg"><span class="n">Question 6</span><q>Describe a mistake you have made and what you learnt.</q><span class="hand">EQ</span></li>
+        <li style="--x:65%;--y:384px;--r:1.5deg"><span class="n">Question 7</span><q>Write a short client email declining a meeting request.</q><span class="hand">IQ</span></li>
+      </ol>
+      <dl class="key">
+        <div><dt>EQ, emotional</dt><dd>Staying steady under pressure, and owning a mistake.</dd></div>
+        <div><dt>SQ, social</dt><dd>Working with partners, clients and people unlike themselves.</dd></div>
+        <div><dt>IQ, intellectual</dt><dd>Accuracy, legal understanding and clear writing.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="turn" id="turn">
+    <div class="in">
+      <article class="script" aria-label="Example application">
+        <div class="lab"><span>Made-up applicant</span><span>Question 6 of 7</span></div>
+        <h3>Describe a mistake you have made and what you learnt.</h3>
+        <p class="a">I sent a supplier the wrong version of a form. <u>I rang them the same afternoon</u>, told my manager, and wrote a checklist so it would not happen again.</p>
+        <p class="hand note">owns it, fixes it fast. less sure how they work with others</p>
+        <div class="marks">
+          <div><b>66</b>EQ</div><div><b>48</b>SQ</div><div><b>60</b>IQ</div>
+          <div class="hand total">58<svg viewBox="0 0 120 90" preserveAspectRatio="none" aria-hidden="true"><path class="pen" stroke-width="3" d="M70 6 C 24 2, 4 26, 8 48 C 13 78, 52 88, 82 80 C 112 71, 120 44, 108 25 C 97 9, 66 3, 40 11"/></svg></div>
+        </div>
+        <div class="stamp" id="stamp" aria-hidden="true"></div>
+      </article>
+      <div class="ask">
+        <h2>58. Two marks short. Your call.</h2>
+        <p class="say">The shortlist starts at 60, so Hireflows suggests declining. You are the partner, and you have 24 hours to overrule it.</p>
+        <div class="choices" id="choices" role="group" aria-label="Your decision">
+          <button type="button" aria-pressed="false" data-c="accept">ACCEPT</button>
+          <button type="button" aria-pressed="false" data-c="decline">DECLINE</button>
+          <button type="button" aria-pressed="false" data-c="cancel">CANCEL</button>
+        </div>
+        <div class="mail" aria-live="polite"><b id="mailTo">If you do nothing, they get this tomorrow</b><p id="mailText">Thank you for taking the time to apply. After careful review of your assessment, we will not be moving forward at this time.</p></div>
       </div>
     </div>
   </section>
 
   <section class="day" id="day">
     <div class="in">
-      <h2>Nothing is sent for 24 hours. That time is yours.</h2>
+      <h2>Nothing is sent for 24 hours.</h2>
+      <div class="dial" id="dial" aria-hidden="true">
+        <svg viewBox="-100 -100 200 200">
+          <circle class="pie" id="pie" r="44" pathLength="1" transform="rotate(152.5)"/>
+          <circle class="ring" r="88"/>
+          <g id="ticks"></g>
+          <text y="-92">midnight</text><text y="99">noon</text>
+        </svg>
+        <output id="now">Tuesday, 4:10 pm</output>
+      </div>
       <ol class="clock">
-        <li><span class="when">Monday<br>4:10 pm</span><div><h3>Someone applies</h3><p>They open your link, answer the seven questions and attach a CV.</p></div></li>
-        <li class="hold"><span class="when">Moments later</span><div><h3>Their row appears in your sheet</h3><p>Score, written reasons, CV and a suggested decision. 60 or above is a shortlist. If you disagree, type <kbd>ACCEPT</kbd>, <kbd>DECLINE</kbd> or <kbd>CANCEL</kbd> in the row.</p></div></li>
-        <li><span class="when">Tuesday<br>about 4:10 pm</span><div><h3>The email goes out</h3><p>Shortlisted applicants get your Calendly link and pick a 15-minute call. Everyone else gets a polite reply, so nobody is left waiting.</p></div></li>
-        <li><span class="when">After the call</span><div><h3>You choose, and the offer starts</h3><p>Mark the row accepted and the person who handles your offers is emailed the details.</p></div></li>
+        <li><span class="when">Monday, 4:10 pm</span><h3>Someone applies</h3><p>They open your link, answer the seven questions and attach a CV.</p></li>
+        <li id="from"><span class="when">Moments later</span><h3>Their row is in your sheet</h3><p>The score, the reasons, the CV and a suggested decision. Change it in one cell, or leave it alone.</p></li>
+        <li id="to"><span class="when">Tuesday, about 4:10 pm</span><h3>The email goes out</h3><p>Shortlisted applicants get your Calendly link and pick a 15-minute call. Everyone else gets a polite reply.</p></li>
+        <li><span class="when">After the call</span><h3>You choose, and the offer starts</h3><p>Mark the row accepted and the person who handles your offers is emailed the details.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="data" id="data">
+  <section class="redact" id="data">
     <div class="in">
-      <h2>It lives in your firm's Google account.</h2>
-      <dl>
-        <dt>Kept in your account</dt>
-        <dd>Every application, CV, score and email. Hireflows holds no copy.</dd>
-        <dt>Sent out for scoring</dt>
-        <dd>The seven written answers, to Claude, the AI model that reads them. The name, contact details and CV fields are not sent.</dd>
+      <div class="txt">
+        <h2>What the AI gets to read.</h2>
+        <p>Only the seven answers go to Claude, the AI model that scores them. The name, contact details and CV fields stay behind.</p>
+        <p>Everything is kept in your firm's own Google account. Hireflows holds no copy.</p>
+      </div>
+      <dl class="file">
+        <div><dt>Name</dt><dd><span class="sr">Not sent</span><span class="bar" style="--w:58%;--t:-.5deg"></span></dd></div>
+        <div><dt>Email</dt><dd><span class="sr">Not sent</span><span class="bar" style="--w:82%;--t:.3deg"></span></dd></div>
+        <div><dt>Phone</dt><dd><span class="sr">Not sent</span><span class="bar" style="--w:44%;--t:-.3deg"></span></dd></div>
+        <div><dt>CV</dt><dd><span class="sr">Not sent</span><span class="bar" style="--w:94%;--t:.4deg"></span></dd></div>
+        <div><dt>Answers 1 to 7</dt><dd>I rang them the same afternoon, told my manager, and wrote a checklist so it would not happen again.</dd></div>
       </dl>
     </div>
   </section>
@@ -253,12 +295,75 @@
 
 <section class="close" id="book">
   <div class="in">
-    <h2>Watch one application go all the way through.</h2>
-    <p>Twenty minutes on a call. You answer the questions as the applicant, then see your own score arrive in the sheet.</p>
-    <a class="btn" href="mailto:hello@hireflows.co?subject=Book%20a%20Hireflows%20call">Email to book a call</a>
-    <footer><span>Hireflows, 2026</span><a href="mailto:hello@hireflows.co">hello@hireflows.co</a></footer>
+    <h2>Now sit the paper yourself.</h2>
+    <p>Twenty minutes on a call. You answer as the applicant, then watch your own score arrive in the sheet.</p>
+    <!-- Replace with a real Calendly link or mailto: address before this page goes online -->
+    <a class="sign" href="PASTE_BOOKING_LINK_HERE"><span class="x" aria-hidden="true">x</span><span class="hand">Book a call</span></a>
+    <div class="below"><span>Sign here</span></div>
+    <footer>Hireflows, 2026</footer>
   </div>
 </section>
 
+<script>
+  const $ = id => document.getElementById(id);
+
+  // Stamp a decision. The email lines match the templates in Templates.gs.
+  const OUTCOMES = {
+    accept: ['Accept', 'You overruled the score. They get this tomorrow', 'We were impressed by your answers and would like to invite you to a short screening call.'],
+    decline: ['Decline', 'You agreed with the score. They get this tomorrow', 'Thank you for taking the time to apply. After careful review of your assessment, we will not be moving forward at this time.'],
+    cancel: ['Cancel', 'No email will be sent', 'The row stays in your sheet, and you can contact them yourself.'],
+  };
+  $('choices').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const [word, to, text] = OUTCOMES[b.dataset.c];
+    $('choices').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const s = $('stamp');
+    s.classList.remove('on'); void s.offsetWidth;
+    s.textContent = word; s.classList.add('on');
+    $('mailTo').textContent = to; $('mailText').textContent = text;
+  });
+
+  // Loose papers: drag with a mouse or pen on wide screens. Everything is readable without moving them.
+  const wide = matchMedia('(min-width: 901px)');
+  let z = 1, held = null;
+  $('papers').addEventListener('pointerdown', e => {
+    const p = e.target.closest('li');
+    if (!p || !wide.matches || e.button) return;
+    p.setPointerCapture(e.pointerId);
+    p.style.zIndex = ++z; p.classList.add('held');
+    held = { p, x: e.clientX - (p.dx || 0), y: e.clientY - (p.dy || 0) };
+  });
+  $('papers').addEventListener('pointermove', e => {
+    if (!held) return;
+    const { p } = held;
+    p.dx = e.clientX - held.x; p.dy = e.clientY - held.y;
+    p.style.setProperty('--dx', p.dx + 'px'); p.style.setProperty('--dy', p.dy + 'px');
+  });
+  const drop = () => { if (held) held.p.classList.remove('held'); held = null; };
+  $('papers').addEventListener('pointerup', drop);
+  $('papers').addEventListener('pointercancel', drop);
+
+  // 24-hour dial. It fills between "in your sheet" and "email goes out".
+  $('ticks').innerHTML = Array.from({length: 24}, (_, i) => `<line class="tick" y1="-88" y2="${i % 6 ? -83 : -77}" transform="rotate(${i * 15})"/>`).join('');
+  function tick() {
+    const mid = innerHeight * .55;
+    let p;
+    if (wide.matches) {
+      const a = $('from').getBoundingClientRect().top, b = $('to').getBoundingClientRect().top;
+      p = (mid - a) / (b - a);
+    } else {
+      const r = $('dial').getBoundingClientRect();
+      p = (innerHeight * .8 - r.top) / (innerHeight * .6);
+    }
+    p = Math.min(1, Math.max(0, p));
+    $('pie').style.strokeDashoffset = 1 - p;
+    const m = 16 * 60 + 10 + Math.round(p * 144) * 10, t = m % 1440, h = Math.floor(t / 60);
+    $('now').textContent = (m < 1440 ? 'Monday, ' : 'Tuesday, ') + (h % 12 || 12) + ':' + String(t % 60).padStart(2, '0') + (h < 12 ? ' am' : ' pm');
+  }
+  addEventListener('scroll', tick, {passive: true});
+  addEventListener('resize', tick);
+  tick();
+</script>
 </body>
 </html>
