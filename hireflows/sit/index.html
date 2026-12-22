@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sit the paper: one question, three minutes</title>
+<meta name="description" content="One question from the Hireflows paralegal paper. Three minutes. You get your mark and the reasons for it.">
+<meta name="theme-color" content="#070F20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0C1A33;
+    --navy-deep: #070F20;
+    --slate: #4B5870;
+    --rule: #CDD5E1;
+    --mist: #B9C5DA;
+    --pen: #D0282E;
+    --pen-light: #FF6B70;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Instrument Sans', 'Helvetica Neue', sans-serif;
+    --hand: 'Reenie Beanie', 'Bradley Hand', cursive;
+    --gutter: clamp(20px, 6vw, 72px);
+    --line: 34px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: #fff; color: var(--navy); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  ::selection { background: var(--pen); color: #fff; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--pen); outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  main { flex: 1; display: flex; flex-direction: column; }
+  h1, h2 { font-family: var(--serif); font-weight: 300; letter-spacing: -.03em; text-wrap: balance; }
+  h1:focus, h2:focus { outline: none; }
+  .in { width: 100%; max-width: 980px; margin: 0 auto; padding-inline: var(--gutter); }
+  .hand { font-family: var(--hand); line-height: 1; letter-spacing: 0; }
+  .label { font: 600 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+  .mark { font: 600 13px var(--sans); letter-spacing: .3em; }
+  .btn { font: 600 17px var(--sans); border: 0; padding: 17px 28px; cursor: pointer; min-height: 56px; }
+  .pen { fill: none; stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Cover: the front of the exam booklet */
+  .cover { background: var(--navy-deep); color: #fff; flex: 1; display: flex; flex-direction: column; padding-block: 26px 40px; }
+  .cover :focus-visible { outline-color: #fff; }
+  .cover .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.4); }
+  .cover .top .label { color: var(--mist); }
+  .cover h1 { font-size: clamp(50px, 11vw, 124px); line-height: .92; margin-top: clamp(40px, 9vh, 96px); }
+  .cover .time { font: 400 clamp(21px, 3vw, 28px)/1.2 var(--serif); margin-top: 22px; color: var(--mist); }
+  .cover .time b { font-weight: 400; color: #fff; }
+  .cover .hand { color: var(--pen-light); font-size: clamp(34px, 5.5vw, 52px); margin-top: clamp(28px, 5vh, 52px); transform: rotate(-2deg); transform-origin: left; }
+  .cover ol { margin-top: clamp(30px, 5vh, 52px); padding-left: 22px; max-width: 34em; color: var(--mist); }
+  .cover li { padding-left: 6px; margin-bottom: 10px; }
+  .cover li::marker { color: #fff; font-weight: 600; }
+  .cover .btn { background: #fff; color: var(--navy-deep); margin-top: clamp(30px, 5vh, 52px); width: 100%; max-width: 380px; }
+  .cover .what { margin-top: 22px; font-size: 15px; color: var(--mist); }
+
+  /* The paper */
+  .paper { flex: 1; padding-bottom: 56px; }
+  .clock { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 2px solid var(--navy); }
+  .clock .in { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 10px; }
+  .clock .label { color: var(--slate); }
+  #timer { font: 400 34px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+  #timer.late { color: var(--pen); }
+  .q { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(14px, 3vw, 30px); margin-top: clamp(26px, 5vw, 56px); }
+  .q .n { font: 300 clamp(46px, 8vw, 86px)/.9 var(--serif); font-variant-numeric: lining-nums; }
+  .q h1, .q h2 { font-size: clamp(27px, 4.6vw, 46px); line-height: 1.08; font-weight: 400; letter-spacing: -.02em; }
+  .q p { font: italic 400 18px/1.4 var(--serif); color: var(--slate); margin-top: 10px; }
+  .ruled { font: 400 19px/var(--line) var(--serif); color: var(--navy); background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)); }
+  textarea.ruled { display: block; width: 100%; min-height: calc(var(--line) * 7); margin-top: 26px; border: 0; border-radius: 0; resize: none; outline: none; overflow: hidden; -webkit-appearance: none; appearance: none; }
+  textarea.ruled:focus-visible { outline: none; box-shadow: -4px 0 0 var(--pen); }
+  textarea.ruled[readonly] { color: var(--slate); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+  .foot .count { font-size: 15px; color: var(--slate); }
+  .foot .btn { background: var(--navy); color: #fff; }
+  .foot .btn[disabled] { opacity: .5; cursor: default; }
+  #status { margin-top: 18px; min-height: 1.55em; font-weight: 500; }
+  #status.bad { color: var(--pen); }
+  #status .hand { font-size: 38px; color: var(--pen); display: inline-block; }
+  .again { font: 600 16px var(--sans); color: var(--navy); background: none; border: 0; border-bottom: 2px solid var(--navy); padding: 6px 0; cursor: pointer; margin-top: 14px; min-height: 44px; }
+
+  /* The marked paper */
+  .result { padding-block: clamp(26px, 5vw, 56px) clamp(56px, 8vw, 96px); }
+  .result .label { color: var(--slate); }
+  .head { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: clamp(20px, 4vw, 44px); margin-top: 18px; }
+  .score { position: relative; padding: 4px 20px 10px; }
+  .score .hand { font-size: clamp(96px, 17vw, 170px); color: var(--pen); display: block; line-height: .8; }
+  .score svg { position: absolute; inset: -12px -6px -6px -6px; width: calc(100% + 12px); height: calc(100% + 18px); overflow: visible; }
+  .head h1 { font-size: clamp(40px, 7.5vw, 88px); line-height: .94; }
+  .head p { font: 400 18px/1.45 var(--serif); color: var(--slate); margin-top: 12px; max-width: 26em; }
+  .marked { display: grid; gap: 26px clamp(24px, 4vw, 48px); margin-top: clamp(34px, 6vw, 64px); border-top: 2px solid var(--navy); padding-top: 22px; }
+  #answerOut { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #answerOut u { text-decoration: underline wavy var(--pen) 1.5px; text-underline-offset: 5px; }
+  .notes { list-style: none; display: grid; gap: 18px; align-content: start; }
+  .notes q { display: block; font: italic 400 15px/1.35 var(--serif); color: var(--slate); }
+  .notes .hand { display: block; font-size: 31px; color: var(--pen); line-height: .92; margin-top: 4px; transform: rotate(-1.5deg); transform-origin: left; }
+  .sum { font: 400 clamp(21px, 3vw, 27px)/1.35 var(--serif); margin-top: clamp(30px, 5vw, 52px); max-width: 30em; }
+  .small { font-size: 14px; color: var(--slate); margin-top: 18px; max-width: 40em; }
+  .guide { margin-top: 22px; padding-left: 22px; max-width: 34em; font: 400 19px/1.45 var(--serif); }
+  .guide li { margin-bottom: 8px; padding-left: 4px; }
+  @media (max-width: 380px) {
+    .head { grid-template-columns: 1fr; row-gap: 24px; }
+    .score { justify-self: start; }
+  }
+  @media (min-width: 820px) {
+    .marked { grid-template-columns: 1fr 300px; }
+    .notes { border-left: 1px solid var(--pen); padding-left: 24px; }
+  }
+
+  /* After the mark */
+  .close { background: var(--navy-deep); color: #fff; padding-block: clamp(64px, 10vw, 130px) 34px; }
+  .close :focus-visible { outline-color: #fff; }
+  .close h2 { font-size: clamp(44px, 8vw, 104px); line-height: .94; }
+  .close p { color: var(--mist); font-size: 18px; margin-top: 26px; max-width: 32em; }
+  .links { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; margin-top: clamp(34px, 5vw, 56px); }
+  .links .btn { background: #fff; color: var(--navy-deep); text-decoration: none; display: inline-flex; align-items: center; }
+  .links .plain { font-weight: 600; text-underline-offset: 5px; padding: 12px 0; }
+  .close footer { font-size: 14px; color: var(--mist); margin-top: clamp(64px, 9vw, 120px); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .score svg { clip-path: inset(-20% 110% -20% -10%); animation: write .7s .25s ease-in-out forwards; }
+    .marking { animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes write { to { clip-path: inset(-20% -20% -20% -10%); } }
+    @keyframes pulse { 50% { opacity: .45; } }
+  }
+</style>
+</head>
+<body>
+
+<main id="main">
+
+  <section class="cover" id="cover">
+    <div class="in" style="flex: 1; display: flex; flex-direction: column">
+      <div class="top"><span class="mark">HIREFLOWS</span><span class="label">Question 3 of 7</span></div>
+      <h1 tabindex="-1">Paralegal Entrance Paper</h1>
+      <p class="time">Time allowed: <b>3 minutes</b></p>
+      <p class="hand">do not turn over until you are ready</p>
+      <ol>
+        <li>This is one question from the paper your applicants would sit.</li>
+        <li>Write what you would actually do. There is no model answer.</li>
+        <li>When time is up, your paper is collected and marked by Claude, an AI model. You see the mark and the reasons.</li>
+        <li>We do not ask for your name, and Hireflows does not keep your answer.</li>
+      </ol>
+      <button class="btn" id="begin" type="button">Turn over and begin</button>
+      <p class="what"><a href="../../hireflows.html">What is Hireflows?</a></p>
+    </div>
+  </section>
+
+  <section class="paper" id="paper" hidden>
+    <div class="clock">
+      <div class="in"><span class="label">Question 3 of 7</span><span id="timer" role="timer" aria-label="Time left">3:00</span></div>
+    </div>
+    <div class="in">
+      <div class="q">
+        <span class="n" aria-hidden="true">3</span>
+        <div>
+          <h1 id="qTitle" tabindex="-1">You spot a mistake in a partner's draft. What do you do?</h1>
+          <p id="qHelp">Show us how you approach a delicate professional situation.</p>
+        </div>
+      </div>
+      <textarea class="ruled" id="answer" maxlength="1500" aria-labelledby="qTitle" aria-describedby="qHelp" autocapitalize="sentences" spellcheck="true"></textarea>
+      <div class="foot">
+        <span class="count" id="count">0 words</span>
+        <button class="btn" id="handIn" type="button">Hand in</button>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <button class="again" id="retry" type="button" hidden>Try again</button>
+      <button class="again" id="resit" type="button" hidden>Sit it again</button>
+    </div>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <div class="in">
+      <span class="label">Your paper, marked</span>
+      <div class="head">
+        <div class="score">
+          <span class="hand" id="scoreOut"></span>
+          <svg viewBox="0 0 120 90" preserveAspectRatio="none" aria-hidden="true"><path class="pen" stroke-width="3" vector-effect="non-scaling-stroke" d="M70 6 C 24 2, 4 26, 8 48 C 13 78, 52 88, 82 80 C 112 71, 120 44, 108 25 C 97 9, 66 3, 40 11"/></svg>
+        </div>
+        <div>
+          <h1 id="verdict" tabindex="-1"></h1>
+          <p id="verdictSub"></p>
+        </div>
+      </div>
+      <div class="marked">
+        <div class="ruled" id="answerOut" aria-label="Your answer"></div>
+        <ul class="notes" id="notesOut" aria-label="Marker's notes"></ul>
+      </div>
+      <p class="sum" id="sumOut"></p>
+      <p class="small">Marked out of 100 for social intelligence by Claude, an AI model. Hireflows did not keep your answer.</p>
+      <button class="again" type="button" data-resit>Sit it again</button>
+    </div>
+  </section>
+
+  <section class="result" id="preview" hidden>
+    <div class="in">
+      <span class="label">Paper handed in</span>
+      <div class="q" style="margin-top: 18px">
+        <div style="grid-column: 1 / -1">
+          <h1 tabindex="-1">There is no mark to show yet.</h1>
+          <p>This copy of the page is not connected to the marker, so your answer was not sent anywhere.</p>
+        </div>
+      </div>
+      <p class="sum">What the marker looks for in this question:</p>
+      <ol class="guide">
+        <li>You check the facts before you raise it.</li>
+        <li>You raise it privately, and in good time.</li>
+        <li>Your wording lets the partner keep face.</li>
+        <li>You bring the fix along with the problem.</li>
+        <li>You know when it is urgent, and you do not quietly change the draft or stay silent.</li>
+      </ol>
+      <button class="again" type="button" data-resit>Sit it again</button>
+    </div>
+  </section>
+
+</main>
+
+<section class="close" id="after" hidden>
+  <div class="in">
+    <h2>Your applicants can sit this too.</h2>
+    <p>Hireflows gives your firm the full paper: seven written questions, marked for EQ, SQ and IQ, with the reasons next to every score.</p>
+    <p>Nothing is sent to an applicant for 24 hours, so a partner can overrule any mark. The answers and the CVs stay in your firm's own Google account.</p>
+    <div class="links">
+      <a class="btn" id="book" href="#" hidden>Book a call</a>
+      <a class="plain" href="../../hireflows.html">See how it works</a>
+    </div>
+    <footer>Hireflows, 2026</footer>
+  </div>
+</section>
+
+<script>
+  // 1. The web app URL of the marker (hireflows/outreach/Sit.gs). Until it is set,
+  //    the page runs as a preview: nothing is sent and no mark is shown.
+  const ENDPOINT = 'PASTE_SIT_ENDPOINT_HERE';
+  // 2. A real Calendly link or mailto: address. Until it is set, the "Book a call"
+  //    button stays hidden.
+  const BOOKING_LINK = 'PASTE_BOOKING_LINK_HERE';
+
+  const SECONDS = 180, MIN_WORDS = 15, PASS = 60;
+  const $ = id => document.getElementById(id);
+  const sections = ['cover', 'paper', 'result', 'preview'].map($);
+  const answer = $('answer'), timer = $('timer'), status = $('status'), handIn = $('handIn');
+  const connected = /^https:\/\//.test(ENDPOINT);
+  let deadline = 0, tick = 0, busy = false;
+
+  if (/^(https:\/\/|mailto:)/.test(BOOKING_LINK)) { $('book').href = BOOKING_LINK; $('book').hidden = false; }
+
+  function show(id) {
+    sections.forEach(s => { s.hidden = s.id !== id; });
+    $('after').hidden = id !== 'result' && id !== 'preview';
+    window.scrollTo(0, 0);
+    const h = $(id).querySelector('h1');
+    if (h) h.focus({ preventScroll: true });
+  }
+
+  function wordCount() { const t = answer.value.trim(); return t ? t.split(/\s+/).length : 0; }
+
+  function grow() {
+    answer.style.height = 'auto';
+    answer.style.height = Math.max(7, Math.ceil(answer.scrollHeight / 34)) * 34 + 'px';
+    const n = wordCount();
+    $('count').textContent = n + (n === 1 ? ' word' : ' words');
+  }
+
+  function say(text, bad) { status.textContent = text; status.className = bad ? 'bad' : ''; }
+
+  function paint(left) {
+    timer.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    timer.classList.toggle('late', left <= 30);
+  }
+
+  function begin() {
+    clearInterval(tick);
+    busy = false;
+    answer.value = '';
+    answer.readOnly = false;
+    handIn.disabled = false;
+    handIn.hidden = false;
+    $('retry').hidden = $('resit').hidden = true;
+    say('');
+    show('paper');
+    grow();
+    paint(SECONDS);
+    deadline = Date.now() + SECONDS * 1000;
+    let warned = false;
+    tick = setInterval(() => {
+      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      paint(left);
+      if (left === 60 && !warned) { warned = true; say('One minute left.'); }
+      if (left === 0) pensDown();
+    }, 250);
+    answer.focus({ preventScroll: true });
+  }
+
+  function pensDown() {
+    clearInterval(tick);
+    answer.readOnly = true;
+    if (wordCount() < MIN_WORDS) {
+      handIn.hidden = true;
+      $('resit').hidden = false;
+      say('Pens down. There is not enough on the page to mark.', true);
+      $('resit').focus();
+      return;
+    }
+    collect();
+  }
+
+  async function collect() {
+    if (busy) return;
+    if (wordCount() < MIN_WORDS) { say('Write a little more first. The marker needs at least ' + MIN_WORDS + ' words.', true); return; }
+    clearInterval(tick);
+    answer.readOnly = true;
+    if (!connected) { show('preview'); return; }
+
+    busy = true;
+    handIn.disabled = true;
+    $('retry').hidden = true;
+    status.className = '';
+    status.innerHTML = '<span class="hand marking">marking your paper</span>';
+    const stop = new AbortController();
+    const giveUp = setTimeout(() => stop.abort(), 60000);
+    try {
+      // text/plain keeps this a simple request, which Apps Script web apps need.
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ answer: answer.value.trim() }), signal: stop.signal });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'failed');
+      render(data);
+    } catch (err) {
+      const full = err.message === 'limit';
+      say(full ? 'The marker has reached its limit for today. Your answer was not marked. Please come back tomorrow.'
+               : 'Your paper could not be marked just now. Your answer is still here, so please try again.', true);
+      handIn.hidden = true;
+      $('retry').hidden = full;
+      $('resit').hidden = !full;
+      (full ? $('resit') : $('retry')).focus();
+    } finally {
+      clearTimeout(giveUp);
+      busy = false;
+      handIn.disabled = false;
+    }
+  }
+
+  // Underlines the phrases the marker quoted. Everything is added as text, never as HTML.
+  function underline(box, text, quotes) {
+    const lower = text.toLowerCase();
+    const spans = [];
+    quotes.forEach(q => {
+      if (q.length < 3) return;
+      const at = lower.indexOf(q.toLowerCase());
+      if (at >= 0 && !spans.some(s => at < s[1] && at + q.length > s[0])) spans.push([at, at + q.length]);
+    });
+    spans.sort((a, b) => a[0] - b[0]);
+    box.textContent = '';
+    let pos = 0;
+    spans.forEach(([from, to]) => {
+      box.append(text.slice(pos, from));
+      const u = document.createElement('u');
+      u.textContent = text.slice(from, to);
+      box.append(u);
+      pos = to;
+    });
+    box.append(text.slice(pos));
+  }
+
+  function render(data) {
+    const score = Math.max(0, Math.min(100, Math.round(Number(data.score))));
+    const notes = Array.isArray(data.notes) ? data.notes.slice(0, 3) : [];
+    const text = answer.value.trim();
+    $('scoreOut').textContent = score;
+    const short = PASS - score;
+    $('verdict').textContent = score >= PASS ? 'Shortlisted.' : short + (short === 1 ? ' mark short.' : ' marks short.');
+    $('verdictSub').textContent = score >= PASS
+      ? 'On this question you cleared the shortlist mark of 60. A full paper has seven questions.'
+      : 'The shortlist starts at 60. On a full paper of seven questions, a partner could still overrule the mark.';
+    underline($('answerOut'), text, notes.map(n => String(n.quote || '')));
+    const list = $('notesOut');
+    list.textContent = '';
+    notes.forEach(n => {
+      const li = document.createElement('li');
+      const at = n.quote ? text.toLowerCase().indexOf(String(n.quote).toLowerCase()) : -1;
+      if (at >= 0) { const q = document.createElement('q'); q.textContent = text.slice(at, at + n.quote.length); li.append(q); }
+      const s = document.createElement('span'); s.className = 'hand'; s.textContent = n.note; li.append(s);
+      list.append(li);
+    });
+    $('sumOut').textContent = data.summary || '';
+    say('');
+    show('result');
+  }
+
+  $('begin').addEventListener('click', begin);
+  handIn.addEventListener('click', collect);
+  $('retry').addEventListener('click', collect);
+  $('resit').addEventListener('click', begin);
+  document.querySelectorAll('[data-resit]').forEach(b => b.addEventListener('click', begin));
+  answer.addEventListener('input', () => { grow(); if (status.className === 'bad') say(''); });
+</script>
+</body>
+</html>

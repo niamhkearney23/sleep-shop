@@ -139,7 +139,8 @@
   .sign .x { font: 300 clamp(40px, 5vw, 72px)/1 var(--serif); }
   .sign .hand { font-size: clamp(74px, 15vw, 220px); line-height: .62; color: #fff; padding-bottom: .1em; transition: color .15s; }
   .sign:hover .hand { color: #FF5A5F; }
-  .below { display: flex; justify-content: space-between; gap: 20px; font-size: 15px; color: var(--mist); padding-top: 12px; }
+  .below { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; color: var(--mist); padding-top: 12px; }
+  .below a { color: #fff; font-weight: 600; text-underline-offset: 4px; padding-block: 10px; margin-block: -10px; }
   footer { font-size: 14px; color: var(--mist); margin-top: clamp(72px, 9vw, 130px); }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -299,7 +300,7 @@
     <p>Twenty minutes on a call. You answer as the applicant, then watch your own score arrive in the sheet.</p>
     <!-- Replace with a real Calendly link or mailto: address before this page goes online -->
     <a class="sign" href="PASTE_BOOKING_LINK_HERE"><span class="x" aria-hidden="true">x</span><span class="hand">Book a call</span></a>
-    <div class="below"><span>Sign here</span></div>
+    <div class="below"><span>Sign here</span><a href="hireflows/sit/index.html">Or sit one question now. It takes three minutes.</a></div>
     <footer>Hireflows, 2026</footer>
   </div>
 </section>
