@@ -119,6 +119,17 @@
   .close p { color: var(--mist); margin: 28px 0 32px; max-width: 32em; }
   footer { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: 14px; color: var(--mist); margin-top: clamp(72px, 9vw, 130px); border-top: 1px solid #2A3A58; padding-top: 22px; }
 
+  @media (min-width: 1100px) {
+    .script { padding: 46px 44px 40px 82px; margin-bottom: -90px; }
+    .script::before { left: 58px; }
+    .script .q { font-size: 27px; margin-bottom: 18px; }
+    .script .a { font-size: 21px; }
+    .hand { font-size: 35px; }
+    .marks b { font-size: 38px; }
+    .total b { font-size: 70px; }
+    .caption { padding-top: 116px; }
+  }
+
   /* The pen draws once, on load */
   @media (prefers-reduced-motion: no-preference) {
     .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .7s .35s ease-out forwards; }
