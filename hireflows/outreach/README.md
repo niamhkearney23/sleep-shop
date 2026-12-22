@@ -12,13 +12,13 @@ account and holds your Claude API key. It saves nothing.
 
 ## Before you print
 
-Four blanks need filling in, in this order.
+Three blanks must be filled in, in this order. The booking link is optional.
 
 | Where | What to paste |
 |---|---|
 | `Sit.gs` | Follow the setup steps at the top of the file. They give you a web app URL. |
 | `../sit/index.html`, `ENDPOINT` | That web app URL. |
-| `../sit/index.html`, `BOOKING_LINK` | A real Calendly link or `mailto:` address. |
+| `../sit/index.html` and `../../hireflows.html`, `BOOKING_LINK` | Optional. A real Calendly link or `mailto:` address. Left blank, no booking link is shown anywhere. |
 | `paper.html`, `SIT_PAGE_URL` | The public address of the sit page once it is online. |
 
 Until `ENDPOINT` is set, the sit page runs as a preview: nothing is sent and no

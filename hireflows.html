@@ -187,7 +187,7 @@
     <a href="#turn" class="opt">Your turn</a>
     <a href="#day" class="opt">The 24 hours</a>
     <a href="#data" class="opt">Your data</a>
-    <a href="#book" class="call">Book a call</a>
+    <a href="#sit" class="call">Sit the paper</a>
   </nav>
   <h1>Hire the <span class="l2"><del>CV<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="pen" d="M4 62 C 60 44, 130 34, 196 30 C 140 46, 70 60, 22 80 C 80 70, 140 60, 188 58"/></svg></del> <ins>person.</ins></span></h1>
   <div class="under">
@@ -294,19 +294,22 @@
   </section>
 </main>
 
-<section class="close" id="book">
+<section class="close" id="sit">
   <div class="in">
     <h2>Now sit the paper yourself.</h2>
-    <p>Twenty minutes on a call. You answer as the applicant, then watch your own score arrive in the sheet.</p>
-    <!-- Replace with a real Calendly link or mailto: address before this page goes online -->
-    <a class="sign" href="PASTE_BOOKING_LINK_HERE"><span class="x" aria-hidden="true">x</span><span class="hand">Book a call</span></a>
-    <div class="below"><span>Sign here</span><a href="hireflows/sit/index.html">Or sit one question now. It takes three minutes.</a></div>
+    <p>One question from the paper. Three minutes. You get your mark, and the reasons for it.</p>
+    <a class="sign" href="hireflows/sit/index.html"><span class="x" aria-hidden="true">x</span><span class="hand">Sit it now</span></a>
+    <div class="below"><span>Sign here</span><a id="bookLink" href="#" hidden>Or book a 20-minute call.</a></div>
     <footer>Hireflows, 2026</footer>
   </div>
 </section>
 
 <script>
   const $ = id => document.getElementById(id);
+
+  // A real Calendly link or mailto: address. Until it is set, no booking link is shown.
+  const BOOKING_LINK = 'PASTE_BOOKING_LINK_HERE';
+  if (/^(https:\/\/|mailto:)/.test(BOOKING_LINK)) { $('bookLink').href = BOOKING_LINK; $('bookLink').hidden = false; }
 
   // Stamp a decision. The email lines match the templates in Templates.gs.
   const OUTCOMES = {
