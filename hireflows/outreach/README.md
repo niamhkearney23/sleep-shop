@@ -36,3 +36,15 @@ scale. Write the partner's name after "Dear" and sign it by hand.
 - The sit page is public. `SIT_DAILY_LIMIT` in `Sit.gs` caps how many answers are
   marked per day, so a shared link cannot run up your API bill.
 - `vendor/qrcode.js` is an open-source QR code library (MIT licence, Kazuhiko Arase).
+
+## Where it is online
+
+- Landing page: https://hireflows-law.netlify.app/
+- Three-minute page: https://hireflows-law.netlify.app/sit/
+
+The Netlify project is `hireflows-law`. It does not update when this repository
+changes. After editing either page, run `sh hireflows/build-site.sh OUTPUT_FOLDER`
+and upload that folder to the project. The applicant form is not included.
+
+Do not post the paper until `ENDPOINT` is set on the sit page. The QR code works,
+but until then people who hand in an answer get no mark.
