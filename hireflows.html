@@ -17,15 +17,16 @@
     --rule: #CDD5E1;
     --mist: #B9C5DA;
     --pen: #D0282E;
+    --pen-light: #FF6B70;
     --serif: 'Newsreader', Georgia, serif;
     --sans: 'Instrument Sans', 'Helvetica Neue', sans-serif;
     --hand: 'Reenie Beanie', 'Bradley Hand', cursive;
     --gutter: clamp(20px, 5vw, 72px);
-    --gap: clamp(84px, 11vw, 170px);
+    --gap: clamp(80px, 9.5vw, 148px);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { background: #fff; color: var(--navy); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { background: #fff; color: var(--navy); font: 400 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
   ::selection { background: var(--pen); color: #fff; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--pen); outline-offset: 4px; }
@@ -43,37 +44,46 @@
   nav a:not(.logo):hover, nav a.call { border-color: currentColor; }
 
   /* 1. A headline that has been corrected */
-  .hero { padding-bottom: clamp(56px, 7vw, 110px); }
-  h1 { font-size: clamp(92px, 21.5vw, 330px); line-height: .78; letter-spacing: -0.06em; padding-top: clamp(40px, 4vw, 60px); margin-left: -0.04em; }
+  .hero { padding-bottom: clamp(52px, 5vw, 76px); }
+  h1 { font-size: clamp(120px, min(21.5vw, 33vh), 330px); line-height: .78; letter-spacing: -0.06em; padding-top: clamp(40px, 4vw, 60px); margin-left: -0.04em; }
   h1 .l2 { display: flex; align-items: flex-end; margin-top: .1em; }
   h1 del { position: relative; text-decoration: none; }
   h1 del svg { position: absolute; left: -6%; top: 12%; width: 108%; height: 80%; overflow: visible; }
   h1 del path { stroke-width: clamp(6px, .85vw, 13px); }
   h1 ins { text-decoration: none; font: 400 .98em/.6 var(--hand); color: var(--pen); -webkit-text-stroke: .012em var(--pen); letter-spacing: -.02em; transform: rotate(-5deg); transform-origin: left bottom; margin-left: .26em; padding-bottom: .1em; }
-  .under { display: grid; grid-template-columns: 1fr minmax(0, 33em); align-items: end; gap: 28px 60px; margin-top: clamp(44px, 6vw, 90px); }
-  .under p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; order: 2; }
+  .under { display: grid; grid-template-columns: minmax(0, 34em) auto; justify-content: space-between; align-items: end; gap: 30px 60px; margin-top: clamp(40px, 8vh, 80px); }
+  .under p { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; }
+  .acts { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 28px; }
+  .acts a:not(.btn) { font-weight: 600; text-underline-offset: 6px; text-decoration-thickness: 1px; padding-block: 12px; }
+  .acts a:not(.btn):hover { color: var(--pen); }
 
   /* 2. The question papers, loose on a desk */
   .desk { background: var(--navy); color: #fff; padding-block: var(--gap); overflow: hidden; }
-  .desk .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-  .desk h2 { max-width: 8em; }
-  .hint { font-size: 36px; line-height: .9; color: #fff; transform: rotate(-4deg); white-space: nowrap; }
-  .papers { list-style: none; position: relative; height: 740px; margin-top: 60px; }
-  .papers li { position: absolute; left: var(--x); top: var(--y); width: 27%; min-height: 310px; background: #fff; color: var(--navy); padding: 24px 26px 78px; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--r)); box-shadow: 0 24px 40px -18px rgba(0,0,0,.55); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .desk .top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); align-items: end; gap: 44px clamp(32px, 4vw, 64px); }
+  .desk h2 { font-size: clamp(44px, 6.4vw, 94px); }
+  .hint { font-size: 36px; line-height: .9; color: #fff; transform: rotate(-3deg); transform-origin: left; margin-top: 30px; }
+  .key { list-style: none; border-top: 1px solid rgba(255,255,255,.28); }
+  .key button { display: grid; grid-template-columns: 84px 1fr; align-items: center; width: 100%; min-height: 74px; padding: 12px 0; text-align: left; font: 400 18px/1.4 var(--sans); color: var(--mist); background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.28); cursor: pointer; transition: color .15s; }
+  .key .hand { font-size: 54px; line-height: .7; color: var(--pen-light); transform: rotate(-5deg); }
+  .key button:hover, .key button[aria-pressed=true] { color: #fff; }
+  .key button[aria-pressed=true] { box-shadow: inset 0 -3px 0 var(--pen-light); }
+  .desk :focus-visible, .day :focus-visible, .close :focus-visible { outline-color: #fff; }
+  .papers { list-style: none; position: relative; height: 690px; margin-top: 64px; }
+  .papers li { position: absolute; left: var(--x); top: var(--y); width: 27%; min-height: 296px; background: #fff; color: var(--navy); padding: 24px 26px 90px; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--r)); box-shadow: 0 24px 40px -18px rgba(0,0,0,.55); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; transition: background .2s, color .2s; }
+  .papers.sorting li:not(.match) { background: #24344F; color: var(--mist); }
+  .papers.sorting li:not(.match) .n { color: var(--mist); border-color: rgba(255,255,255,.2); }
+  .papers.sorting li:not(.match) .hand { color: var(--pen-light); }
   .papers li.held { cursor: grabbing; box-shadow: 0 44px 60px -18px rgba(0,0,0,.6); }
   .papers .n { font-size: 14px; color: var(--slate); display: block; padding-bottom: 12px; border-bottom: 1px solid var(--rule); margin-bottom: 16px; }
-  .papers q { quotes: none; display: block; font: 400 clamp(20px, 1.85vw, 26px)/1.18 var(--serif); letter-spacing: -.015em; }
+  .papers q { quotes: none; display: block; font: 400 clamp(21px, 2vw, 29px)/1.16 var(--serif); letter-spacing: -.015em; }
   .papers .hand { position: absolute; left: 26px; bottom: 18px; font-size: 62px; line-height: .8; transform: rotate(-7deg); }
-  .key { display: grid; grid-template-columns: 5fr 4fr 4fr; gap: 28px 56px; margin-top: 64px; }
-  .key dt { font: 400 28px/1.2 var(--serif); }
-  .key dd { color: var(--mist); max-width: 24em; }
 
   /* 3. You be the partner */
   .turn { padding-block: var(--gap); }
   .turn .in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 52px clamp(40px, 6vw, 100px); align-items: center; }
   .script { position: relative; padding: 40px 44px 36px 84px; border: 1px solid var(--rule); box-shadow: 0 34px 60px -34px rgba(7,15,32,.5); transform: rotate(-1.4deg); }
   .script::before { content: ''; position: absolute; inset: 0 auto 0 60px; border-left: 1px solid #EDB9BB; }
-  .script .lab { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--slate); border-bottom: 1px solid var(--rule); padding-bottom: 14px; margin-bottom: 20px; }
+  .script .lab { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--slate); border-bottom: 1px solid var(--rule); padding-bottom: 14px; margin-bottom: 20px; }
   .script h3 { font-size: 27px; line-height: 1.16; font-weight: 500; letter-spacing: -.015em; margin-bottom: 14px; }
   .script .a { font: 400 21px/1.7 var(--serif); }
   .script u { text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -85,12 +95,14 @@
   .stamp { position: absolute; left: 50%; top: 45%; font: 700 clamp(46px, 5.6vw, 82px)/1 var(--sans); letter-spacing: .02em; text-transform: uppercase; color: var(--pen); border: 7px solid var(--pen); padding: 12px 22px; transform: translate(-50%, -50%) rotate(-13deg); mix-blend-mode: multiply; visibility: hidden; pointer-events: none; }
   .stamp.on { visibility: visible; }
   .turn h2 { font-size: clamp(42px, 5.6vw, 82px); }
-  .turn .say { margin: 26px 0 28px; font-size: 18px; max-width: 32em; color: var(--slate); }
+  .turn .say { margin: 24px 0 30px; font-size: 19px; max-width: 32em; color: var(--slate); }
+  .cell { font-size: 15px; color: var(--slate); margin-bottom: 12px; }
   .choices { display: flex; flex-wrap: wrap; gap: 12px; }
   .choices button { font: 700 17px/1 var(--sans); letter-spacing: .02em; color: var(--pen); background: #fff; border: 3px solid var(--pen); min-height: 56px; padding: 0 22px; cursor: pointer; border-radius: 0; transition: background .12s, color .12s; }
   .choices button:hover, .choices button[aria-pressed=true] { background: var(--pen); color: #fff; }
-  .mail { margin-top: 36px; border-top: 1px solid var(--navy); padding-top: 18px; min-height: 172px; }
-  .mail b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .mail { margin-top: 38px; border-top: 2px solid var(--navy); padding-top: 16px; min-height: 214px; }
+  .mail b { display: block; font-size: 16px; font-weight: 600; }
+  .mail .sub { font: 400 15px/1.5 var(--sans); color: var(--slate); padding: 4px 0 12px; margin-bottom: 14px; border-bottom: 1px solid var(--rule); }
   .mail p { font: italic 400 clamp(21px, 1.9vw, 26px)/1.32 var(--serif); }
 
   /* 4. A clock that runs as you scroll */
@@ -104,17 +116,18 @@
   .dial .tick { stroke: #fff; stroke-width: 1; }
   .dial text { fill: #fff; font: 400 9px var(--sans); text-anchor: middle; }
   .dial output { display: block; font: 300 clamp(32px, 3.6vw, 52px)/1 var(--serif); letter-spacing: -.03em; margin-top: 26px; font-variant-numeric: lining-nums tabular-nums; }
-  .clock { list-style: none; padding-top: 6vh; }
-  .clock li { padding-bottom: 24vh; }
-  .clock li:last-child { padding-bottom: 6vh; }
+  .clock { list-style: none; padding-top: 4vh; }
+  .clock li { padding-bottom: clamp(90px, 15vh, 150px); transition: opacity .3s; }
+  .clock li:last-child { padding-bottom: 9vh; }
+  .clock.live li:not(.now) { opacity: .6; }
   .clock .when { color: var(--mist); font-size: 16px; }
-  .clock h3 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1; margin: 6px 0 14px; }
-  .clock p { color: var(--mist); max-width: 32em; font-size: 18px; }
+  .clock h3 { font-size: clamp(34px, 4vw, 58px); line-height: 1; margin: 6px 0 16px; }
+  .clock p { color: var(--mist); max-width: 30em; font-size: 19px; }
 
   /* 5. What the AI sees, redacted */
   .redact { padding-block: var(--gap); }
   .redact .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 6vw, 100px); align-items: center; }
-  .redact .txt p { margin-top: 26px; color: var(--slate); font-size: 18px; max-width: 28em; }
+  .redact .txt p { margin-top: 24px; color: var(--slate); font-size: 19px; max-width: 28em; }
   .file { font: 400 clamp(20px, 2.1vw, 30px)/1.3 var(--serif); }
   .file > div { display: grid; grid-template-columns: 5.2em 1fr; gap: 20px; align-items: center; padding-block: 13px; border-bottom: 1px solid var(--rule); }
   .file dt { color: var(--slate); font: 400 16px/1.3 var(--sans); }
@@ -138,7 +151,9 @@
   .sign { display: flex; align-items: flex-end; gap: 22px; border-bottom: 2px solid #fff; margin-top: clamp(56px, 8vw, 120px); padding-bottom: 4px; text-decoration: none; }
   .sign .x { font: 300 clamp(40px, 5vw, 72px)/1 var(--serif); }
   .sign .hand { font-size: clamp(74px, 15vw, 220px); line-height: .62; color: #fff; padding-bottom: .1em; transition: color .15s; }
-  .sign:hover .hand { color: #FF5A5F; }
+  .sign:hover .hand { color: var(--pen-light); }
+  .sign .go { margin-left: auto; width: clamp(34px, 5vw, 76px); height: auto; flex: none; padding-bottom: 12px; overflow: visible; fill: none; stroke: #fff; stroke-width: 2; transition: transform .2s; }
+  .sign:hover .go { transform: translateX(8px); }
   .below { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; color: var(--mist); padding-top: 12px; }
   .below a { color: #fff; font-weight: 600; text-underline-offset: 4px; padding-block: 10px; margin-block: -10px; }
   footer { font-size: 14px; color: var(--mist); margin-top: clamp(72px, 9vw, 130px); }
@@ -155,25 +170,30 @@
 
   @media (max-width: 900px) {
     nav { padding-block: 20px; } nav a.opt { display: none; }
-    h1 { font-size: 31vw; line-height: .84; }
+    body { font-size: 17px; }
+    h1 { font-size: 30vw; line-height: .82; padding-top: 24px; }
+    .under { margin-top: 34px; gap: 22px; }
     h1 .l2 { display: block; }
     h1 ins { display: block; font-size: 1.12em; line-height: .62; margin: .14em 0 0 .12em; padding: 0 0 .12em; }
-    .under, .turn .in, .day .in, .redact .in, .faq .in, .key { grid-template-columns: minmax(0, 1fr); }
-    .under p { order: 0; }
+    .under, .desk .top, .turn .in, .redact .in, .faq .in { grid-template-columns: minmax(0, 1fr); }
     .hint { display: none; }
     .papers { height: auto; margin-top: 44px; }
-    .papers li { position: relative; left: auto; top: auto; width: 86%; min-height: 0; margin-bottom: -14px; padding: 20px 22px 66px; touch-action: auto; cursor: auto; }
-    .papers li:nth-child(even) { margin-left: 14%; }
+    .papers li { position: relative; left: auto; top: auto; width: 88%; min-height: 0; margin-bottom: -10px; padding: 20px 22px 30px; touch-action: auto; cursor: auto; }
+    .papers li:nth-child(even) { margin-left: 12%; }
+    .papers .hand { left: auto; right: 20px; top: 16px; bottom: auto; font-size: 46px; background: inherit; padding-left: 10px; }
     .papers q { font-size: 23px; }
-    .key { margin-top: 72px; }
     .turn .in { gap: 0; }
-    .turn .ask { display: contents; } .turn h2, .turn .say { order: -1; }
-    .choices { margin-top: 34px; gap: 8px; } .choices button { flex: 1; padding: 0 8px; font-size: 16px; }
+    .turn .ask { display: contents; } .turn h2, .turn .say { order: -1; } .cell { margin-top: 36px; }
+    .choices { gap: 8px; } .choices button { flex: 1; padding: 0 8px; font-size: 16px; }
     .sign .hand { font-size: 18vw; } .sign { gap: 12px; }
     .script { padding: 28px 22px 26px 48px; } .script::before { left: 32px; }
     .script h3 { font-size: 23px; } .script .a { font-size: 19px; } .marks { gap: 18px; } .marks b { font-size: 30px; }
-    .dial { position: static; width: min(74vw, 300px); }
-    .clock { padding-top: 0; } .clock li, .clock li:last-child { padding-bottom: 44px; }
+    /* The clock rides along at the top while the day goes past under it */
+    .day { overflow: clip; } .day .in { display: block; }
+    .dial { top: 0; z-index: 1; width: auto; display: flex; align-items: center; gap: 20px; background: var(--navy); margin-top: 34px; padding-block: 16px; border-bottom: 1px solid rgba(255,255,255,.28); }
+    .dial svg { width: 76px; flex: none; } .dial text { display: none; } .dial .ring, .dial .tick { stroke-width: 2.4; }
+    .dial output { margin: 0; font-size: 31px; }
+    .clock { padding-top: 40px; } .clock li { padding-bottom: 84px; } .clock li:last-child { padding-bottom: 20px; }
     .file > div { grid-template-columns: 4.4em 1fr; }
   }
 </style>
@@ -192,14 +212,21 @@
   <h1>Hire the <span class="l2"><del>CV<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="pen" d="M4 62 C 60 44, 130 34, 196 30 C 140 46, 70 60, 22 80 C 80 70, 140 60, 188 58"/></svg></del> <ins>person.</ins></span></h1>
   <div class="under">
     <p>Paralegal applicants answer seven written questions. Hireflows scores each person and explains the score, in a Google Sheet your firm owns. You have 24 hours to change any decision.</p>
-    <div><a class="btn" href="#turn">Try marking one</a></div>
+    <div class="acts"><a class="btn" href="#turn">Mark one yourself</a><a href="hireflows/sit/index.html">Or sit one</a></div>
   </div>
 </div>
 
 <main>
   <section class="desk" id="questions">
     <div class="in">
-      <div class="top"><h2>Seven questions no CV can answer.</h2><p class="hand hint" aria-hidden="true">go on, move them around</p></div>
+      <div class="top">
+        <div><h2>Seven questions no CV can answer.</h2><p class="hand hint" aria-hidden="true">go on, move them around</p></div>
+        <ul class="key" id="key" aria-label="What each question is marked for. Choose one to pick out its papers.">
+          <li><button type="button" aria-pressed="false" data-k="EQ"><span class="hand">EQ</span><span>Emotional. Staying steady under pressure, and owning a mistake.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-k="SQ"><span class="hand">SQ</span><span>Social. Working with partners, clients and people unlike themselves.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-k="IQ"><span class="hand">IQ</span><span>Intellectual. Accuracy, legal understanding and clear writing.</span></button></li>
+        </ul>
+      </div>
       <ol class="papers" id="papers">
         <li style="--x:0%;--y:30px;--r:-4deg"><span class="n">Question 1</span><q>Tell us about a time you worked well with someone whose style was very different from yours.</q><span class="hand">SQ</span></li>
         <li style="--x:25%;--y:0px;--r:2.5deg"><span class="n">Question 2</span><q>Describe a time you handled a difficult deadline.</q><span class="hand">EQ</span></li>
@@ -209,11 +236,6 @@
         <li style="--x:37%;--y:346px;--r:-3deg"><span class="n">Question 6</span><q>Describe a mistake you have made and what you learnt.</q><span class="hand">EQ</span></li>
         <li style="--x:65%;--y:384px;--r:1.5deg"><span class="n">Question 7</span><q>Write a short client email declining a meeting request.</q><span class="hand">IQ</span></li>
       </ol>
-      <dl class="key">
-        <div><dt>EQ, emotional</dt><dd>Staying steady under pressure, and owning a mistake.</dd></div>
-        <div><dt>SQ, social</dt><dd>Working with partners, clients and people unlike themselves.</dd></div>
-        <div><dt>IQ, intellectual</dt><dd>Accuracy, legal understanding and clear writing.</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -233,12 +255,13 @@
       <div class="ask">
         <h2>58. Two marks short. Your call.</h2>
         <p class="say">The shortlist starts at 60, so Hireflows suggests declining. You are the partner, and you have 24 hours to overrule it.</p>
+        <p class="cell">In the real thing, you type one of these words in the sheet.</p>
         <div class="choices" id="choices" role="group" aria-label="Your decision">
           <button type="button" aria-pressed="false" data-c="accept">ACCEPT</button>
           <button type="button" aria-pressed="false" data-c="decline">DECLINE</button>
           <button type="button" aria-pressed="false" data-c="cancel">CANCEL</button>
         </div>
-        <div class="mail" aria-live="polite"><b id="mailTo">If you do nothing, they get this tomorrow</b><p id="mailText">Thank you for taking the time to apply. After careful review of your assessment, we will not be moving forward at this time.</p></div>
+        <div class="mail" aria-live="polite"><b id="mailTo">If you do nothing, they get this tomorrow</b><p class="sub" id="mailSub">Subject: Your application to [your firm]</p><p id="mailText">After careful review of your assessment, we will not be moving forward with your application at this time.</p></div>
       </div>
     </div>
   </section>
@@ -251,11 +274,11 @@
           <circle class="pie" id="pie" r="44" pathLength="1" transform="rotate(152.5)"/>
           <circle class="ring" r="88"/>
           <g id="ticks"></g>
-          <text y="-92">midnight</text><text y="99">noon</text>
+          <text y="-95">midnight</text><text y="101">noon</text>
         </svg>
         <output id="now">Tuesday, 4:10 pm</output>
       </div>
-      <ol class="clock">
+      <ol class="clock" id="clock">
         <li><span class="when">Monday, 4:10 pm</span><h3>Someone applies</h3><p>They open your link, answer the seven questions and attach a CV.</p></li>
         <li id="from"><span class="when">Moments later</span><h3>Their row is in your sheet</h3><p>The score, the reasons, the CV and a suggested decision. Change it in one cell, or leave it alone.</p></li>
         <li id="to"><span class="when">Tuesday, about 4:10 pm</span><h3>The email goes out</h3><p>Shortlisted applicants get your Calendly link and pick a 15-minute call. Everyone else gets a polite reply.</p></li>
@@ -286,9 +309,9 @@
       <h2>What partners ask first</h2>
       <div>
         <details><summary>Who makes the final decision?</summary><p>Your firm. The score is a first read. Anyone you give access to the sheet can change a decision during the 24 hours.</p></details>
-        <details><summary>Which roles does it cover?</summary><p>Paralegals today. If you are hiring for another legal role, tell us on the call and we can talk through what the questions would need to test.</p></details>
+        <details><summary>Which roles does it cover?</summary><p>Paralegals today. Another legal role would need its own set of questions first.</p></details>
         <details><summary>How is the score worked out?</summary><p>EQ, SQ and IQ are each scored from 0 to 100. The total is the average of the three, and it comes with two or three sentences explaining it.</p></details>
-        <details><summary>What does it cost?</summary><p>It depends on the firm, so we go through it on the call.</p></details>
+        <details><summary>What does it cost?</summary><p>It depends on the firm. The price is agreed with you before anything is set up.</p></details>
       </div>
     </div>
   </section>
@@ -298,7 +321,7 @@
   <div class="in">
     <h2>Now sit the paper yourself.</h2>
     <p>One question from the paper. Three minutes. You get your mark, and the reasons for it.</p>
-    <a class="sign" href="hireflows/sit/index.html"><span class="x" aria-hidden="true">x</span><span class="hand">Sit it now</span></a>
+    <a class="sign" href="hireflows/sit/index.html"><span class="x" aria-hidden="true">x</span><span class="hand">Sit it now</span><svg class="go" viewBox="0 0 48 30" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 15 H46 M33 2 L46 15 L33 28"/></svg></a>
     <div class="below"><span>Sign here</span><a id="bookLink" href="#" hidden>Or book a 20-minute call.</a></div>
     <footer>Hireflows, 2026</footer>
   </div>
@@ -313,19 +336,19 @@
 
   // Stamp a decision. The email lines match the templates in Templates.gs.
   const OUTCOMES = {
-    accept: ['Accept', 'You overruled the score. They get this tomorrow', 'We were impressed by your answers and would like to invite you to a short screening call.'],
-    decline: ['Decline', 'You agreed with the score. They get this tomorrow', 'Thank you for taking the time to apply. After careful review of your assessment, we will not be moving forward at this time.'],
-    cancel: ['Cancel', 'No email will be sent', 'The row stays in your sheet, and you can contact them yourself.'],
+    accept: ['Accept', 'You overruled the score. They get this tomorrow', 'Subject: Next step: your [your firm] paralegal application', 'We were impressed by your answers and would like to invite you to a short screening call.'],
+    decline: ['Decline', 'You agreed with the score. They get this tomorrow', 'Subject: Your application to [your firm]', 'After careful review of your assessment, we will not be moving forward with your application at this time.'],
+    cancel: ['Cancel', 'No email will be sent', 'Nothing leaves the sheet', 'The row stays where it is, and you can contact them yourself.'],
   };
   $('choices').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    const [word, to, text] = OUTCOMES[b.dataset.c];
+    const [word, to, sub, text] = OUTCOMES[b.dataset.c];
     $('choices').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
     const s = $('stamp');
     s.classList.remove('on'); void s.offsetWidth;
     s.textContent = word; s.classList.add('on');
-    $('mailTo').textContent = to; $('mailText').textContent = text;
+    $('mailTo').textContent = to; $('mailSub').textContent = sub; $('mailText').textContent = text;
   });
 
   // Loose papers: drag with a mouse or pen on wide screens. Everything is readable without moving them.
@@ -348,19 +371,27 @@
   $('papers').addEventListener('pointerup', drop);
   $('papers').addEventListener('pointercancel', drop);
 
+  // Pick out the papers marked for one area. Choosing it again puts them all back.
+  $('key').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    $('key').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', on && x === b));
+    $('papers').classList.toggle('sorting', on);
+    $('papers').querySelectorAll('li').forEach(li => li.classList.toggle('match', on && li.querySelector('.hand').textContent === b.dataset.k));
+  });
+
   // 24-hour dial. It fills between "in your sheet" and "email goes out".
   $('ticks').innerHTML = Array.from({length: 24}, (_, i) => `<line class="tick" y1="-88" y2="${i % 6 ? -83 : -77}" transform="rotate(${i * 15})"/>`).join('');
+  const steps = [...$('clock').children];
+  $('clock').classList.add('live');
   function tick() {
     const mid = innerHeight * .55;
-    let p;
-    if (wide.matches) {
-      const a = $('from').getBoundingClientRect().top, b = $('to').getBoundingClientRect().top;
-      p = (mid - a) / (b - a);
-    } else {
-      const r = $('dial').getBoundingClientRect();
-      p = (innerHeight * .8 - r.top) / (innerHeight * .6);
-    }
-    p = Math.min(1, Math.max(0, p));
+    const a = $('from').getBoundingClientRect().top, b = $('to').getBoundingClientRect().top;
+    const p = Math.min(1, Math.max(0, (mid - a) / (b - a)));
+    let now = steps[0];
+    steps.forEach(li => { if (li.getBoundingClientRect().top <= mid) now = li; });
+    steps.forEach(li => li.classList.toggle('now', li === now));
     $('pie').style.strokeDashoffset = 1 - p;
     const m = 16 * 60 + 10 + Math.round(p * 144) * 10, t = m % 1440, h = Math.floor(t / 60);
     $('now').textContent = (m < 1440 ? 'Monday, ' : 'Tuesday, ') + (h % 12 || 12) + ':' + String(t % 60).padStart(2, '0') + (h < 12 ? ' am' : ' pm');
