@@ -7,23 +7,22 @@ Two things work together.
 2. `../sit/index.html` is the page the QR code opens. The partner answers one
    question in three minutes and gets a mark with the reasons.
 
-`Sit.gs` is the small script that does the marking. It runs in your own Google
-account and holds your Claude API key. It saves nothing.
+The marking is done by `../site/netlify/functions/mark.mts`, which runs on the same
+Netlify site as the page. It calls Claude through Netlify's AI Gateway, so there is
+no API key to keep. It uses the Netlify team's credits, and it saves no answers.
 
-## Before you print
+`Sit.gs` is an older version of the same marker for Google Apps Script. It is not in
+use. If you ever switch to it, change the marking instructions in both places.
 
-Three blanks must be filled in, in this order. The booking link is optional.
+## Blanks
 
 | Where | What to paste |
 |---|---|
-| `Sit.gs` | Follow the setup steps at the top of the file. They give you a web app URL. |
-| `../sit/index.html`, `ENDPOINT` | That web app URL. |
 | `../sit/index.html` and `../../hireflows.html`, `BOOKING_LINK` | Optional. A real Calendly link or `mailto:` address. Left blank, no booking link is shown anywhere. |
-| `paper.html`, `SIT_PAGE_URL` | The public address of the sit page once it is online. |
+| `paper.html`, `SIT_PAGE_URL` | Already set. Change it if the site moves to its own domain, before printing. |
 
-Until `ENDPOINT` is set, the sit page runs as a preview: nothing is sent and no
-mark is shown. Until `SIT_PAGE_URL` is set, the paper prints an empty dashed box
-where the QR code goes.
+Opened as a file on a computer, the sit page runs as a preview: nothing is sent and
+no mark is shown.
 
 ## Printing
 
@@ -33,8 +32,10 @@ scale. Write the partner's name after "Dear" and sign it by hand.
 ## Things to know
 
 - The sample applicant on the paper is made up, and the paper says so.
-- The sit page is public. `SIT_DAILY_LIMIT` in `Sit.gs` caps how many answers are
-  marked per day, so a shared link cannot run up your API bill.
+- The sit page is public. `DAILY_LIMIT` in `mark.mts` caps how many answers are marked
+  per day (20, starting again at midnight in Kuala Lumpur), so a shared link cannot
+  run up the bill. Raise it before a large mailing. In testing one mark used about
+  1,050 tokens in and 190 out, which is roughly 1.5 Netlify credits.
 - `vendor/qrcode.js` is an open-source QR code library (MIT licence, Kazuhiko Arase).
 
 ## Where it is online
@@ -43,8 +44,5 @@ scale. Write the partner's name after "Dear" and sign it by hand.
 - Three-minute page: https://hireflows-law.netlify.app/sit/
 
 The Netlify project is `hireflows-law`. It does not update when this repository
-changes. After editing either page, run `sh hireflows/build-site.sh OUTPUT_FOLDER`
+changes. After editing a page or the marker, run `sh hireflows/build-site.sh OUTPUT_FOLDER`
 and upload that folder to the project. The applicant form is not included.
-
-Do not post the paper until `ENDPOINT` is set on the sit page. The QR code works,
-but until then people who hand in an answer get no mark.

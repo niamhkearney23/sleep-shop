@@ -243,9 +243,10 @@
 </section>
 
 <script>
-  // 1. The web app URL of the marker (hireflows/outreach/Sit.gs). Until it is set,
-  //    the page runs as a preview: nothing is sent and no mark is shown.
-  const ENDPOINT = 'PASTE_SIT_ENDPOINT_HERE';
+  // 1. The marker (hireflows/site/netlify/functions/mark.mts), on the same site as this
+  //    page. Opened as a file on a computer there is no marker, so the page runs as a
+  //    preview: nothing is sent and no mark is shown.
+  const ENDPOINT = '/api/mark';
   // 2. A real Calendly link or mailto: address. Until it is set, the "Book a call"
   //    button stays hidden.
   const BOOKING_LINK = 'PASTE_BOOKING_LINK_HERE';
@@ -254,7 +255,7 @@
   const $ = id => document.getElementById(id);
   const sections = ['cover', 'paper', 'result', 'preview'].map($);
   const answer = $('answer'), timer = $('timer'), status = $('status'), handIn = $('handIn');
-  const connected = /^https:\/\//.test(ENDPOINT);
+  const connected = /^https:\/\//.test(ENDPOINT) || /^https?:$/.test(location.protocol);
   let deadline = 0, tick = 0, busy = false;
 
   if (/^(https:\/\/|mailto:)/.test(BOOKING_LINK)) { $('book').href = BOOKING_LINK; $('book').hidden = false; }
@@ -335,7 +336,6 @@
     const stop = new AbortController();
     const giveUp = setTimeout(() => stop.abort(), 60000);
     try {
-      // text/plain keeps this a simple request, which Apps Script web apps need.
       const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ answer: answer.value.trim() }), signal: stop.signal });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'failed');
